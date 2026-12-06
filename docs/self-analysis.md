@@ -4,7 +4,7 @@ Ask an agent why it did something and it will answer fluently every time. The fl
 
 ## What it is not
 
-An agent cannot read its own mechanism. It sees what it wrote, what it was given, and what changed on disk — the same surface anyone else sees. An explanation of "why I did that" is therefore constructed after the fact, from the trace, in exactly the way an explanation of someone else's behaviour would be. Treating it as a report from inside is the mistake; it is the outside view, spoken in the first person.
+An agent cannot read its own workings. It sees what it wrote, what it was given, and what changed on disk — the same surface anyone else sees. An explanation of "why I did that" is therefore constructed after the fact, from the trace, in exactly the way an explanation of someone else's behaviour would be. Treating it as a report from inside is the mistake; it is the outside view, spoken in the first person.
 
 This is why unqualified introspection is worse than none: it produces a confident cause for every effect, and a confident wrong cause is more expensive than an open question.
 
@@ -12,7 +12,7 @@ This is why unqualified introspection is worse than none: it produces a confiden
 
 Two conditions, both checkable by the person asking.
 
-**It must explain a measured discrepancy, not a single behaviour.** "Why do you do X" invites a story. "X fires every time and Y never does — both arrive in the same file" forces a mechanism, because any story must now account for the difference.
+**It must explain a measured discrepancy, not a single behaviour.** "Why do you do X" invites a story. "X fires every time and Y never does — both arrive in the same file" forces a cause, because any story must now account for the difference.
 
 **It must predict something else.** An account that only explains what has already happened is unfalsifiable and therefore worthless as evidence, however true it sounds. An account that says *and therefore this other thing should also be true* can be checked against the corpus, and either survives or dies there.
 
@@ -28,7 +28,7 @@ That account is usable because it predicts: give the mark a second and third hom
 
 Supply the contrast. The agent sits inside the loop and can notice its own asymmetries, but usually only once someone hands it the case that should have behaved the same way and did not — that is the part it is worst at finding alone, because the thing it did not do leaves no trace in what it wrote.
 
-Then ask what else the account implies, and go look. An account that names a mechanism, points at where the mechanism would show up elsewhere, and turns out to be right there too is evidence. One that explains only the case in hand is a story, and should be held as one — including every account in this document.
+Then ask what else the account implies, and go look. An account that names a cause, points at where the cause would show up elsewhere, and turns out to be right there too is evidence. One that explains only the case in hand is a story, and should be held as one — including every account in this document.
 
 ## Asking the author of a report
 

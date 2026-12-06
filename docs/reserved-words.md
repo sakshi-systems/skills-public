@@ -51,13 +51,13 @@ Home — global CLAUDE.md § "Grounding claims", [context-tree](philosophy/conte
 
 ## Skill graph
 
-Home — [skill-graph](sakshi-harness/skill-graph.md), ARCHITECTURE.md § "Composition: mechanism vs policy".
+Home — [skills, scenarios and mechanisms](skills-scenarios-and-mechanisms.md), [skill-graph](sakshi-harness/skill-graph.md).
 
-- **engine** — a mechanism skill: the shared *how*, two or more callers.
-- **lens** — a top-level skill: route plus policy, a thin top over engines (a "philosophy" skill).
+- **engine** — in the skills, shared content that several lenses load: a format, or a philosophy taking part in different lenses (as `polymorphism-philosophy` does). It holds no mechanics, order or counting. Home — [skills, scenarios and mechanisms](skills-scenarios-and-mechanisms.md).
+- **lens** — a skill a head loads at the moment of a judgment: a vector of perception, what to read and what to ask; it holds no order of acts and no counting, and it may load engines. Home — [skills, scenarios and mechanisms](skills-scenarios-and-mechanisms.md).
 - **skill description** — a skill's `description:` frontmatter field; the always-loaded atom Claude reads in the skills manifest to decide when to invoke.
 - **skill description field** — all skill descriptions loaded at once as one layer of the system prompt. Home — [skill-description-field](skill-description-field.md).
-- **abstraction level** — how far a statement sits above the mechanism it describes; skill descriptions held at an even abstraction level are a condition of the field's coherence.
+- **abstraction level** — how far a statement sits above the thing it describes; skill descriptions held at an even abstraction level are a condition of the field's coherence.
 - **`loads:`** — the frontmatter edge declaration on the calling skill; the forward graph.
 - **folder style** — a destination folder's settled style, read before writing into it.
 
@@ -76,10 +76,13 @@ Home — [Architect runtimes](architect-runtimes.md).
 
 ## Orchestrator
 
-Home — `orchestrator-artifacts`, [skill-cycle](sakshi-harness/skill-cycle.md), `orchestrator/docs/concepts/outcomes.md`.
+Home — `orchestrator-artifacts`, [skill-cycle](sakshi-harness/skill-cycle.md), `orchestrator/docs/concepts/outcomes.md`, `orchestrator/.ai-factory/ARCHITECTURE.md`.
 
-- **orchestrator run** — one CLI invocation executing ready roadmap tasks until it stops.
-- **orchestrator** — the CLI that executes a finished roadmap task by task; it plans nothing.
+- **orchestrator run** — one CLI invocation running a scenario or a script command until it ends or stops.
+- **orchestrator** — the CLI that runs a project's roadmap by its script engine or its scenario engine; its own code judges nothing, every judgment in a run being a role's or a head's.
+- **script engine** — the orchestrator's task flow held in its own code, run by its script commands.
+- **scenario engine** — the orchestrator's engine that carries out a declared scenario's steps, started by `orchestrator run`.
+- **shared services** — the services both engines of the orchestrator rest on.
 - **sidecar** — a task run's status file.
 - **PASS signal** — `PLAN_REVIEW_PASS` / `REVIEW_PASS`, a stage's pass marker.
 - **deferred observations** — review remarks left unresolved; unpinned ones block a prune. The heading a program scans, `## Deferred observations`, is a protocol token.
@@ -87,6 +90,13 @@ Home — `orchestrator-artifacts`, [skill-cycle](sakshi-harness/skill-cycle.md),
 - **failure** — a step exhausted its attempt budget without its result: a review cycle without a PASS signal; a verdict about the work.
 - **halt** — the run stops for a cause outside the review cycle (a resource, an infrastructure fault, an operator); not a judgment about the work.
 - **escalation** — an agent stops the run before its budget is spent because its mandated output cannot honestly be produced without a decision outside its authority; also carries no verdict about the work, but the cause is the agent's own recognized boundary, never an external one — the distinction from halt.
+
+## Scenarios and mechanisms
+
+Home — [skills, scenarios and mechanisms](skills-scenarios-and-mechanisms.md).
+
+- **scenario** — a declared file of ordered steps the orchestrator runs: who is called, in what order, with what bound and template; it judges nothing of its own, and where a step needs judgment it calls a head or a role of the run, a head bringing its skill.
+- **mechanism** — code of the orchestrator or of Sakshi, the same for every project, that holds no order a project declares and judges nothing; changed only by a release of that code.
 
 ## Work scopes
 

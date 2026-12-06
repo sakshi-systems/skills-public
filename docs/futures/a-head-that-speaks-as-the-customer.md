@@ -52,6 +52,6 @@ A single-turn headless run, the way the orchestrator run starts its agents, cann
 
 ## What it would change in the skills
 
-A head's life gains a caller beyond the architect. That life is its folder, its user's folder, its address, its buffer and snapshots, and its rehydration. With a further caller it becomes an engine of its own ([skill-graph](../sakshi-harness/skill-graph.md) on when a mechanism earns one). The pair's contract stays where it is: the channel formats, and the hand reading the buffer in full. The architect and the new role then become thin roles over the head's life.
+A head's life gains a caller beyond the architect. That life is its folder, its user's folder, its address, its buffer and snapshots, and its rehydration. With a further caller it becomes an engine of its own ([skill-graph](../sakshi-harness/skill-graph.md) on when shared content earns one). The pair's contract stays where it is: the channel formats, and the hand reading the buffer in full. The architect and the new role then become thin roles over the head's life.
 
 The registry gains a general term for a head, which today it does not name. That is a fundamental upgrade of the vocabulary and not an exception to its finality ([reserved-words](../reserved-words.md)).

@@ -12,7 +12,7 @@ allowed-tools: Read
 
 # Test Philosophy — Shared Silent-Failure Testing Philosophy
 
-This is a shared pure-content philosophy unit for the roadmap family. It holds one discriminator — the rule for which surfaces are worth testing — not any test-generation procedure or coverage pass. The calling skill (`roadmap-test-coverage`, `roadmap-decompose-skeleton`) stays in control of when and how it applies the rule; this skill has no I/O of its own. This is an engine: its callers depend on its exact behavior — edits here must honor their expectations as part of its contract; the reverse graph resolves via `` grep -l "test-philosophy" src/skills/*/SKILL.md src/commands/*.md ``.
+This is a shared pure-content philosophy unit for the roadmap family. It holds one discriminator — the rule for which surfaces are worth testing — not any test-generation procedure or coverage pass. The calling skill (`roadmap-decompose-skeleton`) stays in control of when and how it applies the rule; this skill has no I/O of its own. This is an engine: its callers depend on its exact behavior — edits here must honor their expectations as part of its contract; the reverse graph resolves via `` grep -l "test-philosophy" src/skills/*/SKILL.md src/commands/*.md ``.
 
 ## The Silent-Failure Discriminator
 

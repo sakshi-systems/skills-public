@@ -40,7 +40,7 @@ The roadmap contract line (in `$TARGET_FILE`) is the roadmap half of the two-tie
 
 **Capture the report facts.** Record these facts now, at discovery, before anything is deleted, and hold them for the report Step 5.7 writes — Step 5 deletes or rewrites the sidecar in some rollback states and a re-run overwrites its keys, so `step`, `elapsed` and the session ids are unrecoverable once that happens.
 
-- **Project** — the last path segment of `git rev-parse --show-toplevel` run in the project being rescued. This fact fills the report's `**Project:**` line only; it is not the destination path, which Step 5.7 resolves for itself at write time.
+- **Project** — the last path segment of `git rev-parse --show-toplevel` run in the project being rescued. This fact fills the report's `**Project:**` line only.
 - **Date** — today's date, ISO form (`YYYY-MM-DD`).
 - **HEAD** — the output of `git rev-parse HEAD` run in the project being rescued, in its own working directory. It dates the base the rescue read; the tree may still hold the stalled attempt's uncommitted work. It is recorded now because a later commit of the user's would move it, and it fills the report's `**HEAD:**` line.
 - **`step` and `elapsed`** — read from the task's sidecar, per `orchestrator-artifacts` § 3.
@@ -84,7 +84,7 @@ No tables, no fragment-style bullet lists inside the diagnosis — the causal st
 
 **First write of the report.** Step 3 makes the first write of the durable report. The write is made per § "Step 5.7 — Write the durable report", through `note`, with the destination, the three hooks and the topic slug that section gives. Keep the path `note` returns: every later section of the durable report is appended to that file. This first write holds the diagnosis and the intended repair and rollback.
 
-**The stop.** When the first write returned a path, the rescue goes on to Step 5 and says in the conversation where the report lies; when it returned none, the rescue stops here with the task's artifacts kept, as "When the write cannot happen" has it. The diagnosis lives in the report, not in the chat.
+**The stop.** When the first write returned a path, the rescue goes on to Step 5 and says in the conversation where the report lies; when it returned none, the rescue stops here with the task's artifacts kept and says so to the user. The diagnosis lives in the report, not in the chat.
 
 ---
 
@@ -140,16 +140,9 @@ Rescue disposes only of what it evaluates this session — it does not corrobora
 
 The durable report is written through `note` (loaded via `loads: note` above), so a failed attempt leaves a record even after Step 5 deletes the artifacts it was drawn from. The first write happens at the end of Step 3; this section defines it.
 
-**Extending the file.** The file is extended while the rescue is hot. Each addition is a section headed by its date (`## <YYYY-MM-DD>`) and appended directly to the path the first write returned, with Edit/Write and not through `note`. The lines already in the file stay as written. The section appended once the repair is done records what the repair did, the rollback state the task was left in, and what was deleted or kept. When the first write returned no path, because it failed per "When the write cannot happen", nothing is appended and Write creates no file.
+**Extending the file.** The file is extended while the rescue is hot. Each addition is a section headed by its date (`## <YYYY-MM-DD>`) and appended directly to the path the first write returned, with Edit/Write and not through `note`. The lines already in the file stay as written. The section appended once the repair is done records what the repair did, the rollback state the task was left in, and what was deleted or kept.
 
-**Destination, both halves resolved at write time.** The report's destination is `<skills repo root>/.ai-factory/rescue-reports/<project>/`, built from two commands run at the moment of the first write, at the end of Step 3, not carried from any earlier step:
-
-- `git -C ~/.claude/skills/task-rescue rev-parse --show-toplevel` gives the skills repo root — inside the existing `Bash(git *)` grant; the skill's own entry in `~/.claude/skills` links into the skills repository.
-- `git rev-parse --show-toplevel` run in the project being rescued gives, in its last path segment, `<project>`.
-
-Neither half is stored nor cached — both are re-resolved at the first write regardless of anything computed earlier. The Step 1 project fact is not this address: it fills the report's `**Project:**` line only, and the destination path is resolved fresh at the first write independently of it.
-
-The destination lies outside the project being rescued, so the skills repo has to be a writable directory in the session running this rescue — via `--add-dir` or the project's own settings. This is a one-time setup act per project.
+**Destination — the rescued project's own memory.** The report's destination is `.ai-factory/rescue-reports/<user-slug>/` of the project being rescued — its `.ai-factory`, wherever that lies, a link into another repository included — and `<user-slug>` is the user's slug as `roadmap-engine` § "Named roadmaps" derives it. The report is the project's memory, a trace of its roadmap, so it lives where the roadmap and the specs live.
 
 **All three of `note`'s hooks are supplied** (`note`'s own Step "Hooks (caller inputs)"), named as such:
 
@@ -182,5 +175,3 @@ it would gain>
 ```
 
 The title phrase names what stopped the run, never a root-cause claim.
-
-**When the write cannot happen.** Two ways it fails: the skills repo root does not resolve, or the run has not been given that repository as a writable directory. Either way, **say so plainly to the user.** Never invent a fallback path, never fall back to any directory inside the project being rescued, never invoke `note` a second time, and never defer the write to a later run.

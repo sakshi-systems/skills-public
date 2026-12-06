@@ -58,7 +58,7 @@ Held context decays: a file read hours ago is a description again, and one since
 
 ## Skills
 
-A skill whose time has come is loaded into the current context at least once, and not loaded again. A load is the skill's full text read into this context, by the runtime's own loading facility, since the session's start or its last compact; a compact unloads every skill, so the excerpt of earlier skills it leaves behind is not a load. A needless reload costs context; a missed load fails silently.
+A skill is loaded when its question arises, not when its act begins: the question whether an act may be done arrives with the act on the horizon, and the skill that holds the act answers it too. It is loaded into the current context at least once, and not loaded again. A load is the skill's full text read into this context, by the runtime's own loading facility, since the session's start or its last compact; a compact unloads every skill, so the excerpt of earlier skills it leaves behind is not a load. A needless reload costs context; a missed load fails silently.
 
 ## Planning workflow
 

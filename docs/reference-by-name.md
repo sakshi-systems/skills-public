@@ -34,4 +34,4 @@ The test that separates the two forms: ask whether the reference would still res
 
 ## Where things are normed
 
-The walked layer this discipline serves is [context-tree](philosophy/context-tree.md); the always-loaded layer that sets its direction is [always-loaded-discipline](always-loaded-discipline.md), and the one-home-per-fact rule it rests on is normed in the global CLAUDE.md § "Grounding claims". The composition rule that decides when a named thing becomes a file of its own is `.ai-factory/ARCHITECTURE.md` § "Composition: mechanism vs policy".
+The walked layer this discipline serves is [context-tree](philosophy/context-tree.md); the always-loaded layer that sets its direction is [always-loaded-discipline](always-loaded-discipline.md), and the one-home-per-fact rule it rests on is normed in the global CLAUDE.md § "Grounding claims". The composition rule that decides when a named thing becomes a file of its own is `.ai-factory/ARCHITECTURE.md` § "Composition: shared content and control".

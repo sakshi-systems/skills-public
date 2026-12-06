@@ -10,7 +10,7 @@ That is what makes the layer load-bearing rather than ambient. A guarantee that 
 
 ## What a skill body holds
 
-Only what the layer does not already guarantee. A skill that restates the discipline pays for the restatement on every load, and drifts from its source the moment the source moves — the copy then argues with the original inside one context window. The body carries mechanism, format, and the decisions of its own tier.
+Only what the layer does not already guarantee. A skill that restates the discipline pays for the restatement on every load, and drifts from its source the moment the source moves — the copy then argues with the original inside one context window. The body carries its shared content, its format, and the decisions of its own tier.
 
 ## Reliance is declared where it is leaned on
 
@@ -22,4 +22,4 @@ Always-loaded means compressed and lossy. The discipline states which way change
 
 ## Where things are normed
 
-The discipline itself is normed in the global CLAUDE.md § "Grounding claims", whose source in this repository is `src/global/CLAUDE.md`. The description half is [skill-description-field](skill-description-field.md); the walked layer is [context-tree](philosophy/context-tree.md); the authoring rule that follows from this file — a skill restates nothing the layer guarantees, and declares what it leans on — is normed in `.ai-factory/ARCHITECTURE.md` § "Composition: mechanism vs policy".
+The discipline itself is normed in the global CLAUDE.md § "Grounding claims", whose source in this repository is `src/global/CLAUDE.md`. The description half is [skill-description-field](skill-description-field.md); the walked layer is [context-tree](philosophy/context-tree.md); the authoring rule that follows from this file — a skill restates nothing the layer guarantees, and declares what it leans on — is normed in `.ai-factory/ARCHITECTURE.md` § "Composition: shared content and control".

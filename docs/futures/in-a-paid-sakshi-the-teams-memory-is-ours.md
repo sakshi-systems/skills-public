@@ -20,7 +20,7 @@ The last line is the ruling that orders this document: the paid version waits.
 
 The memory is the operator's, and the operator is whoever runs the team on a project. On the user's own family of repositories that is the user, and he wants to see the memory, so it lies in his repository. On a third party's install it is that party, who decides whether the memory is read at all. In a paid Sakshi it is the family: the builders live on a server, the memory is the product's working state, and showing it to the client is not something the family could do.
 
-Today this is already one mechanism. The memory is `.ai-factory`, and it sits in the project's repository or is linked into another one, as the operator lays it. The same folder serves all three cases; what differs is whose repository it is in and who has the key to it.
+Today this is already one arrangement. The memory is `.ai-factory`, and it sits in the project's repository or is linked into another one, as the operator lays it. The same folder serves all three cases; what differs is whose repository it is in and who has the key to it.
 
 ## The shape for the paid case
 
