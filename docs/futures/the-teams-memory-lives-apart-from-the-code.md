@@ -38,7 +38,7 @@ Memory kept inside the code would have to be merged with itself, the roadmap inc
 
 ## What the memory is
 
-The heads' buffers and snapshots are memory. So are the roadmap and the task specs: a [retrospective](../philosophy/retrospective.md) reads the roadmap as it reads a head's memory. Later the rescue reports move into the project's memory too, and they are never rolled back either.
+The heads' buffers and snapshots are memory. So are the roadmap and the task specs: a [retrospective](../philosophy/retrospective.md) reads the roadmap as it reads a head's memory. The rescue reports and the chronicle are the project's memory too, and in this shape they are never rolled back either.
 
 ## The shape
 

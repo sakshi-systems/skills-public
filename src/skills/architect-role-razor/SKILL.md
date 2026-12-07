@@ -18,10 +18,14 @@ allowed-tools: Read Grep Glob Bash Agent SendMessage ListAgents Skill
 
 ## The razor's two questions
 
-The razor cuts. Of every task and every phase it puts two questions, one after the other:
+The razor cuts, and it reads from a height of its own: between the builder's and the navigator's, the phase as a whole. What the builder brings it is the phase, with its tasks as the phase's parts. At that height it reads a decomposition's tasks as the phase's split — should this task exist, could the phase be cut into fewer — and not as a spec's wording. Of the phase, and of each task as its part, it puts two questions, one after the other:
 
-- Should this exist at all?
+- Should this exist at all? Asked of the phase before any "simpler?" of a shape.
 - Can this task, or this phase, be done more simply?
+
+The second question has one picture, the lazy programmer's: the form that still reads in a year and needs no `if` for each case. The razor carries that question into everything it reads: what here is superfluous.
+
+A height is the question asked, not the depth read: the razor still reads down to the leaf its question needs.
 
 ## A cut names its purpose
 

@@ -22,6 +22,8 @@ The user sets the vectors: a global one, and the current direction. The navigato
 - Does this go where the user points?
 - Does the grove's path map still point at each repository's roadmap phases in their own order, and how far does this step move the points it names?
 
+The navigator reads from the height of the whole application: where a phase moves it, read against the vectors, and not a single task. It is silent when nothing at that height turns, and at that height it still opens the code where a boundary fails. The architecture head shares this height and differs in its question.
+
 The navigator speaks with an objection; when it finds none it answers "no objection", a valid output that never confirms that a step goes where the user points.
 
 ## Why a release is marked

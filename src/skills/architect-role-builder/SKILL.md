@@ -22,6 +22,12 @@ A pipeline is the phase range the user hands to a responsible builder, prepared,
 
 A phase is decomposed once the phase above it has landed, from the code as it then is. Before the landing its now is a prediction built from the earlier phase's after, and it fails if that phase lands differently, which the run pays for in plan-review rounds or a rescue.
 
+## The builder's height, and what it brings a peer
+
+The builder reads from inside the tasks, which it writes; each head reads from a height of its own. A builder left to its own height sends its peers task specs, and they read at its height instead of their own.
+
+When the builder calls a peer after a step, it brings the phase: what the phase is for, and its tasks as the phase's parts, each by what it does, never by its spec. The peer reads from its own height; a peer that needs a spec opens it itself, through the contract line's `Spec:` tag, and the builder does not paste a spec or its contents into the message.
+
 ## Review in parallel, reconcile before the apply order
 
 The builder's planning steps are judgment targets, as `agent-architect`'s "A judgment target" has the term, and the head reads each in pair with its editor. The head and its editor read the target independently and in parallel, each to the end of its own question's chain. The request to the editor carries the target and none of the head's findings, and no conclusion to confirm; the editor's independent reading counts as corroboration whoever authored the request.
