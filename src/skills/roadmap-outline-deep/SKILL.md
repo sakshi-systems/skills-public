@@ -10,8 +10,7 @@ description: >-
   "phase note".
 argument-hint: "[phase]"
 disable-model-invocation: false
-allowed-tools: Read Write Edit Glob Grep AskUserQuestion Skill
-loads: roadmap-engine
+allowed-tools: Read Write Edit Glob Grep AskUserQuestion
 ---
 
 # Roadmap Outline Deep — Working the Question in the Phase Note
@@ -20,7 +19,7 @@ A **second** pass over phases `roadmap-outline` has already drafted — one tier
 
 ## Targeting
 
-Optional arg — a phase (matching `argument-hint`). Default: infer the target phase set from conversation context. Resolve the roadmap in play per `roadmap-engine`'s named-roadmap resolution order (explicit argument → "my roadmap" → default `.ai-factory/ROADMAP.md`).
+Optional arg — a phase (matching `argument-hint`). Default: infer the target phase set from conversation context.
 
 ## Workflow
 

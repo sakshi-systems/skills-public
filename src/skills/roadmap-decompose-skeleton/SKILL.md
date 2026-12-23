@@ -28,7 +28,7 @@ Optional arg — a phase or a single task description. Default: infer the target
 
 **Read `.ai-factory/ARCHITECTURE.md`** if it exists, for architecture pattern and module boundaries.
 
-**Read the target roadmap** (resolved per `roadmap-engine`'s named-roadmap resolution order — argument → "my roadmap" → default `.ai-factory/ROADMAP.md`) and collect its open **`- [ ]`** tasks — this is the set the three lenses run over.
+**Read the target roadmap** and collect its open **`- [ ]`** tasks — this is the set the three lenses run over.
 
 ### Step 1: Apply the three lenses
 
@@ -52,8 +52,8 @@ The contract-task has a price. It is a skeleton and a red suite written against 
 
 ### Step 4: Render
 
-All outputs — skeleton, TDD, and contract tasks alike — render into the **same source roadmap** the source tasks live in, **never** `ROADMAP_TESTS.md` — even the TDD tasks, since they belong to the impl chain (skeleton → TDD → impl), not the test roadmap. Produce the two-tier artifact (contract line + task spec) for each resulting task per `roadmap-engine`'s format. Target-file selection is this skill's to make (the source roadmap); `roadmap-engine` never infers it.
+All outputs — skeleton, TDD, and contract tasks alike — render into the **same source roadmap** the source tasks live in, **never** `ROADMAP_TESTS.md` — even the TDD tasks, since they belong to the impl chain (skeleton → TDD → impl), not the test roadmap. Produce the two-tier artifact (contract line + task spec) for each resulting task per `roadmap-engine`'s format.
 
-**Disposition of the original task:** the original open task already carries a contract line and a `Spec:`-tagged task spec — it becomes the **impl** task. Keep its existing line and task spec **in place** (update the task spec's content to reflect that skeleton/tests are now separate tasks); do not render a second contract line or a new task spec for it. **Insert** the new skeleton/TDD/contract tasks immediately **before** it in the source roadmap. This mirrors `roadmap-decompose`'s in-place task-spec-update discipline and avoids duplicating the impl entry or orphaning its task spec.
+**Disposition of the original task:** the original open task already carries a contract line and a `Spec:`-tagged task spec — it becomes the **impl** task. Keep its existing line and task spec **in place** (update the task spec's content to reflect that skeleton/tests are now separate tasks); do not render a second contract line or a new task spec for it. **Insert** the new skeleton/TDD/contract tasks immediately **before** it in the source roadmap. This follows `roadmap-engine`'s rule that a task has one spec, rewritten in place, and avoids duplicating the impl entry or orphaning its task spec.
 
-**Numbering:** apply `roadmap-engine`'s split sub-numbering rule (and its flat fallback) to number the inserted tasks, in this skill's chain order — skeleton → TDD/contract → … — with the in-place original impl line as the last child `N.M.k`; its contract-line text and `Spec:` tag stay unchanged.
+**Numbering:** apply `roadmap-engine`'s split sub-numbering rule to number the inserted tasks, in this skill's chain order — skeleton → TDD/contract → … — with the in-place original impl line as the last child `N.M.k`; its contract-line text and `Spec:` tag stay unchanged.

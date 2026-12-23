@@ -10,7 +10,7 @@ Path rot compounds it. Splitting a document into a folder leaves every reference
 
 ## Granularity, not size
 
-A document is not hard to reference because it is long. It is hard to reference when **the level at which it is named is coarser than the level at which it is used**. `note` carries a heading roughly every nine lines and is still addressed by line, because what a caller needs is one hook out of three, and the three are unnamed bullets under a named heading. `command-pin-gaps` carries no headings at all, and its three finding classes are cited by name everywhere, because each opens with a bold lead-in that names it.
+A document is not hard to reference because it is long. It is hard to reference when **the level at which it is named is coarser than the level at which it is used**. `note` carries a heading roughly every nine lines and is still addressed by line, because what a caller needs is one hook out of three, and the three are unnamed bullets under a named heading. The architect's buffer template keeps all its standing entries under one heading, and each is still cited by name, because each opens with a bold lead-in that names it.
 
 So the unit of naming is not the section. It is **anything that will be depended on** — a heading, a bold lead-in, a named clause, a number assigned once. A number holds only where it is assigned once and split, never shifted, when something is inserted: a task's `N.M`, a skill's step, which splits like a task number. A heading's ordinal is a position, like a line number, so a section of a document is cited by its heading's text.
 

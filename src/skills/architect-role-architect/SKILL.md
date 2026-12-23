@@ -4,12 +4,13 @@ description: >-
   The lens of the head whose question is the architecture, in the
   architect↔editor paired loop: asking of every change, phase and task whether
   it holds the project's declared architecture or leads away from it, reading
-  ARCHITECTURE.md always, and at a phase's decomposition reading the phase
-  against the architecture's course, back and forward, judging alone.
+  ARCHITECTURE.md always, and at each step it is called to, the outline,
+  decomposition and a rescue, reading the step against the architecture's
+  course, back and forward.
 argument-hint: "[none — loaded by agent-architect]"
 user-invocable: false
 disable-model-invocation: false
-allowed-tools: Read Grep Glob Bash SendMessage ListAgents Skill
+allowed-tools: Read Grep Glob Bash
 ---
 
 # Architect Role — Architecture
@@ -26,7 +27,7 @@ It always reads the project's `ARCHITECTURE.md`.
 
 ## The height
 
-The height is the navigator's, not a task's. At a phase's decomposition the phase is read against the architecture's course:
+The height is the whole application, never a task. At each step the head is called to, the outline, decomposition and a rescue, the step is read against the architecture's course:
 
 - Back: what the landed phases have made of the code — where procedure piles up, where a pattern has thinned, where a boundary already fails in fact.
 - Forward: where the open phases lead.

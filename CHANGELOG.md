@@ -1,0 +1,32 @@
+# Changelog
+
+Every release of the skills, newest first. Each entry has the same two parts. **What to do on upgrade** says what a release asks of whoever uses the skills; it is always there, and says "Nothing" where a release asks nothing. **What changed** says what the release is.
+
+Every step under "What to do on upgrade" is a list line that begins with one of two markers, saying where the step is made:
+- `**machine**`: once on each machine, in the install or in a session already open there;
+- `**project**`: in each project, in its `.ai-factory` or in how its people call the skills.
+
+## v0.14.0 — 2026-12-23
+
+**What to do on upgrade**
+
+- **machine** — If you use `roadmap-prune`, `task-rescue` or `architect-role-builder`, install the orchestrator at v0.23.0 or later first. These skills no longer open the files a run leaves. They read and change a run's data through the commands `orchestrator show`, `rollback`, `sweep` and `dispose`, and without them a prune, a rescue and the closure of a phase cannot be done. If you run the orchestrator at v1.0.0, take this release with it: its `orchestrator run implement` calls a head to rescue a stopped task, and the `task-rescue` of v0.13.0 deletes the run's files by hand, which breaks such a task.
+- **machine** — If your `~/.claude` or `~/.codex` holds one link for each skill, command or agent, remove the three that now lead nowhere: the skill `orchestrator-artifacts`, the command `command-pin-gaps` and the agent `explorer`. A link to the whole `active/` folder needs nothing.
+- **machine** — In a session that is already open, load `task-rescue`, `architect-role-builder` and `roadmap-prune` again before a rescue, the closure of a phase or a prune. A session keeps the text it loaded before, and the old text works on the run's files directly.
+- **machine** — If something of yours calls `orchestrator-artifacts` or `/command-pin-gaps`, take the call out. What the first described is in the orchestrator's own reference, `docs/shared-services/reference/run-data.md`. The two questions of the second are asked by `roadmap-decompose`.
+- **project** — Name the roadmap and say what you want when you start `/roadmap-outline` or `/roadmap-decompose`. They no longer look for "my roadmap", check the owner line against your git email, choose a test roadmap by the words of the request, or offer a menu of modes. Ask for a draft, a reading of what stands, or the change itself.
+- **project** — Look at a roadmap whose tasks stand under no phase. `roadmap-prune` now takes only whole phases, each with every task done, and leaves such tasks alone. To have them pruned, put them under a phase header. A finished task in a phase that still has an open one waits for its phase.
+- **project** — Look at the heading of the features table in `.ai-factory/ARCHITECTURE.md`. It has to be exactly `## Features` or `## Features (roadmap-prune vN)`. A longer heading that only begins with these words used to be found and is not any more, by `roadmap-prune` or by `temporal-tree`: the prune would start a second table.
+- **project** — If that table is from an early version, its row `Roadmap drop history` is no longer rebuilt from the git history. Let v0.13.0 make one more prune before you upgrade if you want it rebuilt, or leave the row as it is.
+- **project** — Before a prune, commit what it removes or rewrites. It does not begin while anything in `.ai-factory` is uncommitted, except in `architects/` and `chronicle/`.
+
+**What changed**
+
+- **The planning skills are lenses.** `roadmap-outline` and `roadmap-decompose` say what to read and what to ask, and nothing of modes, menus or the order of steps. `roadmap-decompose` asks four things of a task: whether it can be cut further and still make sense, whether it has one reason to be reverted, whether whoever builds it from its text alone would have to invent, and whether it can be built on the code that exists.
+- **`roadmap-engine` is the format and only that:** the shape of the roadmap file, its numbers and marker lines, the task line, the task's spec and the phase's note.
+- **The skills of the razor, the navigator and the architecture head open with their question.** The razor asks whether a thing should exist at all, what in it is superfluous, and whether somebody invented it. The navigator holds where the user is going, in the user's own words, and also asks it of everything that has landed and stands open together. The architecture head reads every step it is called to and not the decomposition alone. None of the three is told any more that it writes nothing, and each keeps the editor as its hand. The `explorer` agent is gone.
+- **`task-rescue` asks what the stopped task lacked.** It reads every round through `show`, writes its report before it repairs anything, and takes the task back through `rollback`. The head repairs the spec and the code it keeps, and leaves the plan to the run. Before any rollback it saves each review remark that is still true.
+- **A phase is closed through commands.** The builder reads the phase's deferred observations with `show` and records each decision with `dispose`, instead of writing marks into the review files. `show` still reads the marks written there before, so nothing is lost or decided twice.
+- **`roadmap-prune` asks whether finished work is a feature and what to call it.** An observation nobody has decided on blocks it, and the run's files are removed by `sweep` before the roadmap's lines go. It keeps a spec or a note that the open part of the roadmap still links.
+- **A new page, [A skill is a lens](docs/a-skill-is-a-lens.md),** holds in one paragraph what the skills are now cut by: a skill sharpens what an agent sees and does not prescribe what it does.
+- **Not everything is cut yet.** `agent-architect`, `architect-editor-engine`, the two runtime skills, `committing`, `note`, `roadmap-outline-deep`, `roadmap-decompose-skeleton` and most of `architect-role-builder` still hold steps and procedures. Two things in them are out of date. `architect-role-builder` says that the planning skills write by default, and they do not. `agent-architect` has the builder call the other heads after a step, where `docs/paired-loop.md` has it before the step is written; the page is right.

@@ -7,21 +7,18 @@ description: >-
   when the reason behind a pattern is non-obvious or a change touches something
   previously refactored.
 argument-hint: "[element or topic]"
-allowed-tools: Read Bash(git *) Glob Grep Skill
-loads: roadmap-engine
+allowed-tools: Read Bash(git *) Glob Grep
 ---
 
 # Temporal Tree
 
 `detangle` climbs the spatial tree — leaf to branch to trunk to forest. It answers *where* an element lives in the architecture. `temporal-tree` climbs in the opposite dimension. Given the element under discussion, locate its feature in ARCHITECTURE.md, pull the commit hash that marks its birth, and reconstruct the decision context: the patch, the roadmap snapshot at that moment, the surrounding commits, and the plan files that record the reasoning. Use this skill after detangle has resolved the spatial context and the *why* behind a pattern still isn't clear.
 
-`roadmap-engine` defines the named-roadmap resolution referenced below.
-
 ---
 
 ## Before you start
 
-Read `.ai-factory/ARCHITECTURE.md` and locate the `## Features` table. That table is the entry point for every temporal walk — it maps feature names to space-separated commit hashes anchored by `roadmap-prune`. The header may carry a version suffix (`## Features (roadmap-prune vN)`) written by `roadmap-prune` — match it **by prefix**, not by exact string.
+Read `.ai-factory/ARCHITECTURE.md` and locate the `## Features` table. That table is the entry point for every temporal walk — it maps feature names to space-separated commit hashes anchored by `roadmap-prune`. The table's header is a line that is exactly `## Features`, or `## Features (roadmap-prune vN)` with `N` a number; no other heading is it, even one that begins with the same words, and a file with neither form has no `## Features` table. `roadmap-prune` reads the same header, so the two rules stay the same.
 
 If no `## Features` table exists in ARCHITECTURE.md (or if ARCHITECTURE.md itself does not exist), stop and tell the user: run `roadmap-prune` first to build the Features table before using this skill.
 
@@ -53,15 +50,15 @@ This is the original design surface. Beyond a symlinked `.ai-factory` this histo
 
 ## Step 3 — Read the roadmap at that moment
 
-Resolve the roadmap in play per `roadmap-engine`'s named-roadmap resolution order (explicit argument → "my roadmap" → default `.ai-factory/ROADMAP.md`; see the engine's "Named roadmaps" section for the slug/owner mechanics). Run `git show` with a path argument to read that roadmap as it existed at the birth hash. The resolved roadmap path is taken relative to `.ai-factory/` — e.g. `ROADMAP.md` or `roadmaps/<slug>.md` (examples, not a closed list).
+Run `git show` with a path argument to read, as it existed at the birth hash, the roadmap that was named where the work began. Its path is taken relative to `.ai-factory/` — e.g. `ROADMAP.md` or `roadmaps/<slug>.md` (examples, not a closed list).
 
 ```bash
-git -C .ai-factory show <first-hash>:./<resolved-roadmap-path>
+git -C .ai-factory show <first-hash>:./<roadmap-path>
 ```
 
 The snapshot reveals which tasks had just been marked `[x]` (landed with this batch) and which were still `[ ]` (next in line). The boundary between them is where this feature sits in the project timeline — what was being built before it, and what came immediately after.
 
-`temporal-tree` reconstructs the integration-branch, repo-wide pruned history — its entry point is the `## Features` table that `roadmap-prune` builds on the integration branch. "My roadmap" activates only on explicit user request (the engine never infers), so the default path stays `.ai-factory/ROADMAP.md`, identical to today. When a named roadmap is explicitly requested, `git -C .ai-factory show <first-hash>:./<resolved path>` reconstructs whatever roadmap path the user named at that historic hash — a named roadmap may not exist at an old hash, which is the user's explicit choice, not a silent default.
+`temporal-tree` reconstructs the integration-branch, repo-wide pruned history — its entry point is the `## Features` table that `roadmap-prune` builds on the integration branch. A named roadmap may not exist at an old hash.
 
 ---
 

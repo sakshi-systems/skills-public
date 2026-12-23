@@ -1,72 +1,44 @@
 ---
 name: task-rescue
 description: >-
-  Repairs a task that did not land as its task spec meant (an orchestrator run stopped by a
-  failure or an escalation) to the depth of the root cause: reads the artifacts the run
-  left, writes its report with the intended repair and rollback, applies them so the
-  orchestrator re-validates from there, and checks open tasks below for the same gap.
+  What did the stopped task lack? The lens of a rescue, at the moment an orchestrator run is
+  stopped by a failure or an escalation: reads all the run left of the task through the
+  orchestrator's `show`, tells its story round by round, writes the report before the repair,
+  and repairs as deep as the root cause, with the open tasks below that carry the same gap.
   Trigger phrases: "rescue", "orchestrator run stopped".
-argument-hint: "[path/to/ROADMAP.md | ROADMAP_TESTS.md]"
-allowed-tools: Read Write Edit Glob Grep Bash(git *) Bash(rm *) Bash(mkdir *) AskUserQuestion Skill
-loads: orchestrator-artifacts roadmap-engine note
+argument-hint: "[roadmap] [task number]"
+allowed-tools: Read Write Edit Grep Bash(git *) Bash(orchestrator *) Bash(rm *) Skill
+loads: roadmap-engine note
 disable-model-invocation: false
 ---
 
 # Task Rescue
 
-The orchestrator stopping — exhausting its iteration limit, or escalating before its budget is spent — is the tripwire: how the failure was noticed, not what failed. The subject of this skill is what the stopped task needs, read from the artifacts it left on disk. It fixes neither the root's kind nor its place: the rescue answers a few questions about the stalled task, writes its report with the repair and rollback it intends. The repair then reaches as deep as the root cause. A run stopped at any stage by a failure or an escalation is rescued by the table of § "Rollback states".
+A stop, by a spent budget or by an escalation, is how the failure was noticed, not what failed. This skill asks the stopped task what it lacked.
 
-The roadmap contract line (in `$TARGET_FILE`) is the roadmap half of the two-tier spec pair (alongside the task spec the task's `Spec:` tag names) and is edited when the spec tier is repaired. A repair may go above the task — putting a phase in front of it or closing a phase.
-
-`orchestrator-artifacts` defines the artifact layout, naming, signals, sidecar fields, and marker grammar referenced below.
-
-`roadmap-engine` defines the named-roadmap resolution referenced below.
+`roadmap-engine` gives the format of the contract line and the task spec, which a repair edits together as the two halves of one task.
 
 ---
 
-## Step 1 — Discover artifacts
+## Which task
 
-**List the artifact directories.** Read the files on disk, with Glob, never through git — a `.ai-factory` that is a symlink into another repository of the family shows git nothing. List, per `orchestrator-artifacts` § "1. Layout", the flat `plans/`, `plan-reviews/`, `reviews/` and `test-runs/` (where present) under `.ai-factory/`, and every `<segment>/` subdirectory under each of them, the segment being a named roadmap's. If an explicit argument names a roadmap file — `.ai-factory/<that file>`, the explicit argument winning, as `roadmap-engine`'s "Named roadmaps" resolution order has it — the listing narrows to that roadmap's segment — flat for the default pair, and for a named roadmap its segment directory — and only that roadmap is consulted below. The task spec lives wherever the task's `Spec:` tag points, not in an artifact directory, so it is not part of this listing.
-
-**Group by segment and `<seq>-<slug>`.** Group the files by directory segment and by `<seq>-<slug>`, naming per `orchestrator-artifacts`. The segment keys a roadmap pair: the flat segment keys the default pair `ROADMAP.md` / `ROADMAP_TESTS.md`, and a named roadmap's segment directory keys the named roadmap and its test sibling. A roadmap and its test sibling share one segment, per `orchestrator-artifacts` § "1. Layout".
-
-**Find each group's roadmap and contract line.** Look up the group's slug in both members of its pair, or only in the argument's roadmap when one is given. The member that carries the slug is the group's roadmap, and its contract line is the group's line. A group whose slug no consulted roadmap carries is not a candidate.
-
-**Tell the stalled task.** For each group, read its sidecar `step`; a group with no sidecar counts as not `done`. A group whose `step` is not `done` and whose contract line is not `[x]` is a stalled task. A group at `done`, or whose line is `[x]`, is a finished task and not a candidate — this also covers a task finished before the orchestrator recorded `done`, which sits at `implemented:N` with an `[x]` line. If no group is stalled, stop and tell the user: there is nothing to rescue. If several are, ask the user which task to rescue before proceeding.
-
-**Resolve `$TARGET_FILE` and locate the task.** `$TARGET_FILE` is the stalled group's roadmap, and the task is its contract line, both found above.
-
-**Read the governing spec and phase note.** The rescue locates the task's phase in `$TARGET_FILE` and reads in full every document that the phase header or intro names as `Governing spec:` or `Phase note:`.
-
-**Capture the report facts.** Record these facts now, at discovery, before anything is deleted, and hold them for the report Step 5.7 writes — Step 5 deletes or rewrites the sidecar in some rollback states and a re-run overwrites its keys, so `step`, `elapsed` and the session ids are unrecoverable once that happens.
-
-- **Project** — the last path segment of `git rev-parse --show-toplevel` run in the project being rescued. This fact fills the report's `**Project:**` line only.
-- **Date** — today's date, ISO form (`YYYY-MM-DD`).
-- **HEAD** — the output of `git rev-parse HEAD` run in the project being rescued, in its own working directory. It dates the base the rescue read; the tree may still hold the stalled attempt's uncommitted work. It is recorded now because a later commit of the user's would move it, and it fills the report's `**HEAD:**` line.
-- **`step` and `elapsed`** — read from the task's sidecar, per `orchestrator-artifacts` § 3.
-- **The session ids** — every session id the sidecar holds, each under its key as the sidecar spells it. They are the sessions whose artifacts this rescue reads, and the report names them so that one can be resumed and asked to quote what it saw. The sidecar is the live state of the attempt and is overwritten; the report is the record of this attempt and its diagnosis.
-- **Where the sidecar lives** — in the stalled group's own segment, the one it was grouped under above, per `orchestrator-artifacts` § 1: flat `plans/<seq>-<slug>.json` for the default `ROADMAP.md`/`ROADMAP_TESTS.md` pair, `plans/<segment>/<seq>-<slug>.json` for a named roadmap's group (a group in segment `john-doe/` → `plans/john-doe/<seq>-<slug>.json`). This is pinned because a sidecar missed by reading the wrong path records exactly the same thing as an absent one — everything it holds lost, with no signal.
-- **No sidecar on disk** → record `step`, `elapsed` and the session ids as **absent**; never guess, never reconstruct a number from anything else. Step 5.7 renders absence as absence.
-
-**Read every artifact file of the stalled task's `<seq>-<slug>`** — all rounds, not just the latest. The pattern of failures across rounds matters as much as the final round. A plan-review from round 1 reveals what the planner missed first; a review from round 2 shows whether the implementer addressed it. Read them all before drawing any conclusions.
+The task is the one whose number woke the rescue, or otherwise the roadmap's first open line. The roadmap is the one named by what began the work. Where `show` holds no attempt for the task, there is nothing to rescue: the rescue says so and ends.
 
 ---
 
-## Step 2 — What a stop can look like
+## What is read
 
-Signal semantics (`PLAN_REVIEW_PASS`, `REVIEW_PASS`, last-line requirement) are defined in `orchestrator-artifacts`.
+Everything the run left of the task is read through the orchestrator's command `show`: every round of every step and not the last alone, because the pattern across rounds matters as much as the final one.
 
-One fact is not in the artifacts' own words, so it is stated here.
+An escalation is read first, since an unfinished plan otherwise reads as unfinished planning.
 
-**An escalation is read first.** The sidecar reads `step: escalated`, and the rescue reads the escalation at the artifact path the sidecar's `escalation` record names (`orchestrator-artifacts` § "3. Sidecar fields"); the missing decision lies in that artifact's escalation section. Read this before anything else: otherwise, for a planner, a plan possibly with no plan-review on disk reads as unfinished planning.
+Then the task's spec, and every document the phase names as `Governing spec:` or `Phase note:`, each whole.
 
 ---
 
-## Step 3 — Ask the stalled task
+## What the stopped task is asked
 
-Scan all of the stalled task's `<seq>-<slug>` artifact files for problems and improvement requests. Formats are inconsistent — `### Issues`, `## Critical Issues`, `## Suggestions`, `### Task 1:`, inline numbered lists — so don't hardcode heading names.
-
-**The five questions.** They are put to the stalled task. The rescue answers them by reading, and none of them routes to a repair:
+The rescue answers these five questions by reading, and none of them routes to a repair by itself:
 
 1. Does the same finding recur, or is it a new one each round while severity falls?
 2. Did the spec leave the planner something to decide or enumerate?
@@ -74,104 +46,94 @@ Scan all of the stalled task's `<seq>-<slug>` artifact files for problems and im
 4. Should the task exist as written, and is the system ready for it?
 5. Do open tasks below carry the same gap?
 
-**The diagnosis** — a mandatory, first-class deliverable, written without the user asking for it.
+---
 
-Form: a chronological narrative in plain prose. Tell the story of the attempt as a sequence of events — what each round did, what its review found, and what the next round changed — round by round, in complete sentences. One short paragraph per round is the natural shape; a single-round stop may be a single paragraph. Length scales with the number of rounds — never compress a multi-round chain to fit a sentence budget. Weave reviewer findings from every round the narrative tells into it as quotes or paraphrases, as evidence. The narrative may name a round and the reviewer whose finding it tells.
+## How deep the repair goes
 
-No tables, no fragment-style bullet lists inside the diagnosis — the causal story is read top to bottom, not reconstructed from a grid.
+The repair is as deep as the root cause: the spec, the plan's place in the run, the code, the task or the phase. It may go above the task — putting a phase in front of it or closing one.
 
-**The intended repair.** The rescue decides the repair and the rollback state it intends. If the stop escalated, the report names the decision and its options, and the repair takes one of them into the task spec, where the resumed run reads it.
+An open task below that carries the same gap is repaired with it.
 
-**First write of the report.** Step 3 makes the first write of the durable report. The write is made per § "Step 5.7 — Write the durable report", through `note`, with the destination, the three hooks and the topic slug that section gives. Keep the path `note` returns: every later section of the durable report is appended to that file. This first write holds the diagnosis and the intended repair and rollback.
-
-**The stop.** When the first write returned a path, the rescue goes on to Step 5 and says in the conversation where the report lies; when it returned none, the rescue stops here with the task's artifacts kept and says so to the user. The diagnosis lives in the report, not in the chat.
+Where the stop was an escalation, the report names the decision and its options, and the repair writes the one taken into the task spec, where the resumed run reads it.
 
 ---
 
-## Step 5 — Apply repair and roll back artifacts
+## The story
 
-Step 5 applies the repair the report intends and rolls the task back to the state it names. Applying a clause to an open task the report names under question five is part of the repair.
+The story is a chronological narrative in plain prose, written without the user asking for it. It tells the attempt as a sequence of events — what each round did, what its review found, and what the next round changed — round by round, in complete sentences. One short paragraph per round is the natural shape; a single-round stop may be a single paragraph. Length follows the number of rounds — never compress a multi-round chain to fit a sentence budget. Weave reviewer findings from every round the narrative tells into it as quotes or paraphrases, as evidence. The narrative may name a round and the reviewer whose finding it tells.
 
-**Deleting files.** The stalled task's files are those Step 1 grouped under its `<seq>-<slug>`, in its segment. Each is deleted by its path with `rm -f -- <path>`. Deletion keys on the `<seq>-<slug>` pair and never on the slug alone, because several plans can carry one slug. It never deletes another task's files, except those of the open tasks of a phase the "Rollback states" row removes, and never those of a task at `done`.
-
-**Writing the sidecar.** Locate the sidecar in the stalled group's segment, where Step 1 located it, as `orchestrator-artifacts` § "1. Layout" lays it out; when none exists it is written there, in the group's segment. Read it if present; start from `{}` if absent. Set `step`. Leave `planner`, `elapsed` and every key the state does not name as they are. Drop `escalation` wherever the sidecar is rewritten. Write it back as JSON with two-space indentation.
-
-**Rollback states.**
-
-| The repair | The state | Deletes and keeps | Requires |
-|---|---|---|---|
-| The task is wrong and goes, or a phase when its direction proves wrong | The task, or the phase's open tasks, are gone | It deletes the task's files by `<seq>-<slug>`, its roadmap line and its spec, and for a phase those of each of its open tasks. Done tasks stay with their lines, and the phase header stays while any task remains. A phase left with no task loses its header and raises `> Highest pruned phase: N` to its number when that is higher, in the same save. It also discards the implementer's result as the full reset row defines it; the heads' writes stay | nothing |
-| The spec alone is repaired, planning on or off | Full reset | The plan `.md`, every plan-review, every review, the implementer's answer files `reviews/<seq>-<slug>-implementer-N.md` and the sidecar are deleted, and the implementer's result is discarded — nothing of the attempt remains. The result is the working tree's change outside `.ai-factory` against the commit the attempt started from, and those paths are restored to it; `.ai-factory` is not the result — the row's own deletions take the run's records, and the heads' writes stay. The repair itself, the spec and the contract line, is not the result, and writes another head made during the run are not the implementer's result, memory included; the discard leaves them. This holds for every implementer, because during a run no head edits the product | nothing |
-| The spec and the plan are repaired, planning on | `planned:1` | The plan stays. Every plan-review and every review is deleted. The implementer's answer files `reviews/<seq>-<slug>-implementer-N.md` are deleted with them. `step` is `"planned:1"` and `implementer` is dropped | the plan `.md` on disk |
-| The spec, the plan and the code are repaired, planning on | `implemented:1` | The plan, the passing plan-reviews and the working-tree diff stay. Every review is deleted. The implementer's answer files `reviews/<seq>-<slug>-implementer-N.md` are deleted with them. `step` is `"implemented:1"` and `implementer` stays | the plan on disk and a non-empty working diff |
-| Planning is off and the spec and the code are repaired | `planning:1` | The plan file, every plan-review, every review and the implementer's answer files `reviews/<seq>-<slug>-implementer-N.md` are deleted, the working diff stays, `step` is `"planning:1"` and `implementer` is dropped. Under planning off the plan is the spec laid, so no row repairs a plan separately there | nothing |
+No tables, no fragment-style bullet lists inside the story — the causal story is read top to bottom, not reconstructed from a grid.
 
 ---
 
-### Valid sidecar `step` states
+## The report comes before the repair
 
-This table is the **closed set** of sidecar `step` values the orchestrator validates when it resumes; Step 5 writes one of the states of § "Rollback states" and never another value from this table. The artifact paths here and in the test-mode line below are the default pair's flat layout; for a named roadmap they gain its `<segment>/` segment, per `orchestrator-artifacts` § 1, the way Step 1 locates the sidecar.
+The story and the intended repair, with what the run will do again, are written before anything is repaired or rolled back, since the report's facts come from `show`. The report is written through `note`.
 
-| `step` value | Resumes at | Required on disk to validate |
-|---|---|---|
-| `"planning:N"` | planning, round N — repeated regardless of existing artifacts | none — always valid |
-| `"planned:N"` | plan-review, attempt N | none — always valid |
-| `"plan_review_failed:N"` | plan, attempt N+1 | `plan-reviews/{seq}-{slug}-plan-review-N.md` |
-| `"plan_reviewed"` | implement, iter 1 | a plan-review file ending with `PLAN_REVIEW_PASS` |
-| `"implemented:N"` | review, iter N | none — always valid |
-| `"review_failed:N"` | implement, iter N+1 | `reviews/{seq}-{slug}-review-N.md` |
-| `"escalated"` | re-halts immediately, no retry (until cleared) | none — always valid |
+When `note` returns no path, the rescue ends there with the task's state kept, and says so. Otherwise it says in the conversation where the report lies and goes on. The story lives in the report, not in the chat.
 
-**Terminal value:** `done` is the orchestrator's own terminal value, written when a task finishes; rescue neither writes it nor rolls back to it, and a sidecar at `done` is a finished task. **Silent failure mode:** the orchestrator clears any `step` value whose required artifact is missing and detects the step from the plan reviews on disk alone — that fallback reads no git, working tree or verify output — and writing a wrong value silently loses the resume point. **Test mode:** `review_failed:N` is replaced by `test_run_failed:N` (artifact: `test-runs/{seq}-{slug}-test-N.txt`).
+**Destination.** `.ai-factory/rescue-reports/<user-slug>/` of the project being rescued, wherever its `.ai-factory` leads. The slug is the one the session holds in the line `The user's slug: <user-slug>`, or otherwise the output of `roadmap-engine`'s `scripts/user-slug.sh`.
 
----
+**What `note` is given:**
 
-## Step 5.6 — Pin disposed observations
+- the folder above, as its destination directory;
+- the template below, verbatim;
+- the verbosity directive that the story keeps its own register and length;
+- the topic slug: the task's number with hyphens in place of dots, plus the title's short phrase (for example `30-1-<phrase>`).
 
-A rescue pins each deferred-observation entry it disposes of this session, together with every sibling occurrence across that task's review files, when the repair is applied, and not at the moment of a judgment made before it. The pin follows the grammar and dedup rule of `orchestrator-artifacts` § "6. Status-marker grammar" — by that pointer, never redefined here.
-
-Scope the pin to review files still present on disk at pin time — Step 5 may already have deleted the rescued task's `<seq>-<slug>` review files, and a deleted file has nothing to pin and nothing left for `roadmap-prune`'s gate to flag.
-
-Rescue disposes only of what it evaluates this session — it does not corroborate a finding against a root-cause chain or sweep every unrouted entry across the review corpus. Entries rescue does not evaluate or dispose of this session stay unmarked, left for the builder's disposition per `orchestrator-artifacts` § "6. Status-marker grammar".
-
----
-
-## Step 5.7 — Write the durable report
-
-The durable report is written through `note` (loaded via `loads: note` above), so a failed attempt leaves a record even after Step 5 deletes the artifacts it was drawn from. The first write happens at the end of Step 3; this section defines it.
-
-**Extending the file.** The file is extended while the rescue is hot. Each addition is a section headed by its date (`## <YYYY-MM-DD>`) and appended directly to the path the first write returned, with Edit/Write and not through `note`. The lines already in the file stay as written. The section appended once the repair is done records what the repair did, the rollback state the task was left in, and what was deleted or kept.
-
-**Destination — the rescued project's own memory.** The report's destination is `.ai-factory/rescue-reports/<user-slug>/` of the project being rescued — its `.ai-factory`, wherever that lies, a link into another repository included — and `<user-slug>` is the user's slug as `roadmap-engine` § "Named roadmaps" derives it. The report is the project's memory, a trace of its roadmap, so it lives where the roadmap and the specs live.
-
-**All three of `note`'s hooks are supplied** (`note`'s own Step "Hooks (caller inputs)"), named as such:
-
-- *destination directory* — the path resolved above; it drives `note`'s `mkdir -p`, its per-directory numbering scan, and the final path.
-- *template* — the caller-supplied skeleton below, passed verbatim.
-- *verbosity directive* — the diagnosis keeps its own register and length; the report is not re-condensed. This replaces `note`'s default Rules 1 and 2 for this run.
-
-Also pass the topic slug `note` takes as `$1`: the task number with dots turned into hyphens, followed by the same short phrase used in the report's title line (e.g. `30-1-<phrase>`), matching the files already in the folder. `note`'s own mechanics — numbering, `mkdir -p`, folder style — are not restated here; they are reached through these hooks.
-
-**The template**, given literally below, in the shape the folder already holds:
+**The template:**
 
 ```markdown
 # <task number> — <short phrase naming what stopped the run>
 
-**Project:** <the Step 1 project fact, or "absent">
-**Date:** <the Step 1 date fact, ISO form>
-**HEAD:** <the Step 1 HEAD fact, or "absent">
-**Stopped at:** <the Step 1 `step` fact, or "absent"> — <what stopped the run: the review cycle spent at its round R, or the role that escalated>
-**Elapsed before the rescue:** <the Step 1 `elapsed` fact, or "absent">
-**Sessions:** <every session id the Step 1 capture holds, each as `<key>: <id>`, or "absent">
+**Project:** <the last path segment of `git rev-parse --show-toplevel` in the project being rescued, or "absent">
+**Date:** <today, YYYY-MM-DD>
+**HEAD:** <`git rev-parse HEAD` in the project being rescued, taken before the repair, or "absent">
+**Stopped at:** <where the task stands, as `show` reports it> — <what stopped the run: the review cycle spent at its round R, or the role that escalated>
 
-<the diagnosis, exactly as Step 3 wrote it>
+<the story>
 
 ## Intended repair
 
-<the repair the rescue intends, and the rollback state it intends — one of Step 5's
-rollback states, or that the task's state is left as it is; for an escalation, the
+<the repair the rescue intends, and what the run will do again, or that
+the task's state is left as it is; for an escalation, the
 decision and its options; the open tasks below that carry the same gap, each with what
 it would gain>
 ```
 
 The title phrase names what stopped the run, never a root-cause claim.
+
+**Extension.** Once the repair is done, a section headed `## <YYYY-MM-DD>` is appended directly to the path `note` returned, and not through `note`. Lines already written stay. It records what the repair did, what the run will do again from where the task was taken back, and whether the attempt's code was discarded or kept.
+
+---
+
+## Apply the repair and roll the task back
+
+The rescue applies the repair the report intends and takes the task back to where the run does again what that repair needs.
+
+**Which repair leads where.** Each is said by what survives and what the run does again:
+
+- **The task is wrong and goes.** It goes back to the first position, then its roadmap line and its spec are deleted. The attempt's code is discarded, since no landing of this task remains to take it. A phase whose direction proves wrong goes the same way: each of its open tasks that has an attempt goes back first. Done lines and their header stay. What a removed phase takes with it is `roadmap-engine`'s format.
+- **The approach was wrong, or the spec changed at its root, so the plan no longer holds.** The task goes back to the first position, where a fresh planner plans from the repaired spec. Nothing of the attempt survives, its code included.
+- **The spec is repaired and the plan may still hold.** The latest plan stays, and it is the latest plan that is judged again against the repaired spec; which position does that is what the orchestrator's `show` lists and the run's own message says. The reviewer judges it against the repaired spec, and the run's planner revises it by that review, so the head need not judge whether the plan holds. The attempt's code is discarded or kept by the head's own act with git, since code left standing is what the next implementer meets.
+- **The plan still says what the repaired spec says.** The plan and the code stay, the head repairs the code, and it is checked again. This is the one depth where the head must itself be sure the plan holds, since nothing reviews it again.
+- **Planning is off, and the spec and the code are repaired.** The code stays and the implementer goes on from the spec.
+
+**Taking the position.** Of the positions the orchestrator's `show` lists for the task, the head takes the one that does this, through the command `rollback`, which refuses any other.
+
+**What the head repairs and what the run repairs.** The head never writes the plan. It repairs the spec, and the code it keeps, and the run repairs the plan. The planner never sees the rescue report, so whatever it must know stands in the repaired spec, as a fact of the task and not as the story of the failure.
+
+**The order.** These facts about the commands set it:
+
+- The commands find a task's records by its number and title in the roadmap. The line is removed, renumbered or reworded only after a rollback to the first position; at every other depth the number and title stay. A title changed before the rollback makes the commands find no attempt; changed after a rollback that kept the plan or the code, it loses them silently.
+- A rollback removes reviews, and which ones is the orchestrator's to say. So before any rollback, each remark in them that is still true and has no disposition is written where it belongs, this task's own spec included, and never into anything the repair itself removes.
+- `rollback` does not touch the working tree. The attempt's code is discarded only once `rollback` has answered that it went back: code discarded before a refusal leaves a run that resumes at the review of nothing.
+- Whatever the repair changes outside `.ai-factory` is changed after the discard, which would take it too.
+- Observations are deposited last, through the command `dispose`, and only those `show` still reports. The rescue disposes of what it evaluated, by the rule of `architect-role-builder` § "Phase closure" that the act comes before the deposit; the rest is the builder's at the phase's closure.
+
+**The attempt's code.** It is every uncommitted change outside `.ai-factory` against HEAD, new files included, in each repository the attempt touched, and the head discards it with git.
+
+- Nothing is committed between the stop and the discard, because a committed attempt is in HEAD and the discard finds nothing to take.
+- Heads' own writes in `.ai-factory` are not the attempt's and stay.
+- Kept code stays uncommitted, and the head's repair of it with it: both go in with the task's own landing.
+- A repair outside `.ai-factory` that is no part of the attempt, a doc for one, is committed by itself, so that a task begun again begins on a clean tree. This is within the head's authority, as `agent-architect`'s "The user rules the forks and owns the commits" has it.

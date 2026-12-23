@@ -10,7 +10,7 @@ Across one project's last twenty handoffs, **two carry `[x]`**. Eighteen remain 
 
 A script would mark 100% of them: `read(f); mark(f)` is one statement. A person would approach it, carried by habit — an action that fires on context without needing a goal. An agent, reading the same line in the same file, marks almost none.
 
-The same handoffs carry the case that succeeds. Their `## Deferred observations` entries must be pinned when disposed of, and that obligation is honoured every time — because it lives in three places and three roles: defined in `orchestrator-artifacts`'s marker grammar, required as a numbered step in the skills that dispose of observations, and described in the artifact. The mark lives in one. Three homes against one, in the same file, read by the same reader.
+The same handoffs carry the case that succeeds. Their `## Deferred observations` entries had to be pinned when disposed of, and that obligation was honoured every time — because it lived in three places and three roles: defined in a skill's marker grammar, required as a numbered step in the skills that disposed of observations, and described in the artifact. The mark lived in one. Three homes against one, in the same file, read by the same reader.
 
 ## Why the reader does not obey
 

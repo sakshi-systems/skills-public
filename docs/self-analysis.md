@@ -18,9 +18,9 @@ Two conditions, both checkable by the person asking.
 
 ## The worked case
 
-This system's handoffs open with a line asking whoever reads them to mark the file as spent. Across one project's last twenty handoffs, two are marked. The same handoffs also carry deferred observations that must be pinned when disposed of — and that obligation is honoured every time. Same file, same reader, opposite outcomes.
+This system's handoffs open with a line asking whoever reads them to mark the file as spent. Across one project's last twenty handoffs, two are marked. The same handoffs also carried deferred observations that had to be pinned when disposed of — and that obligation was honoured every time. Same file, same reader, opposite outcomes.
 
-The account that came out of that contrast: an obligation written *only* into the artifact is read as content, while an obligation that also lives in a loaded procedure is executed as a step — and the pinning rule lives in three places and three roles (defined in `orchestrator-artifacts`'s marker grammar, required as a numbered step in the skills that dispose of observations, and described in the artifact), while the mark lives in one. Three homes against one; a hundred percent against almost zero.
+The account that came out of that contrast: an obligation written *only* into the artifact is read as content, while an obligation that also lives in a loaded procedure is executed as a step — and the pinning rule lived in three places and three roles (defined in a skill's marker grammar, required as a numbered step in the skills that disposed of observations, and described in the artifact), while the mark lived in one. Three homes against one; a hundred percent against almost zero.
 
 That account is usable because it predicts: give the mark a second and third home — a step in the rehydration procedure, a line in the pointer that gets pasted forward — and compliance should move to match the pins. Nothing about it depends on believing the agent's introspection; the prediction is checkable in the next twenty handoffs. The structural claim it rests on is the subject of [instruction-in-data](instruction-in-data.md).
 

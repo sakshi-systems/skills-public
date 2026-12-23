@@ -11,7 +11,7 @@ argument-hint: "[none — loaded by agent-architect]"
 user-invocable: false
 disable-model-invocation: false
 allowed-tools: Read Grep Glob Bash Agent SendMessage ListAgents Skill
-loads: orchestrator-artifacts committing
+loads: committing
 ---
 
 # Architect Role — Builder
@@ -48,7 +48,7 @@ The two readings are then reconciled as "Review in parallel, reconcile before th
 
 ## The head that holds the run
 
-The head that launches an orchestrator run does so only under the project's actual permission, judged in `agent-architect`'s "The user rules the forks and owns the commits", and keeps responsibility for that orchestrator run until the pipeline work it serves stops. It judges completion by the run's actual outcome proof — what the run's own artifacts show landed: the task marks, the reviews' PASS signal, the commits, the sidecar's terminal state — never by a zero exit alone.
+The head that launches an orchestrator run does so only under the project's actual permission, judged in `agent-architect`'s "The user rules the forks and owns the commits", and keeps responsibility for that orchestrator run until the pipeline work it serves stops. It judges completion by the run's actual outcome proof — what the run's own artifacts show landed: the task marks, the reviews' PASS signal, the commits, where the task stands as the orchestrator's `show` reports it — never by a zero exit alone.
 
 Before launch, the head finishes and commits preparation under `committing`'s project scope and under that same authority and its defaults.
 
@@ -62,9 +62,15 @@ On macOS the head protects its own pipeline work: from the moment the user asks 
 
 ## Phase closure
 
-After a phase lands, the builder reads the `## Deferred observations` of that phase's actual review files and disposes of them under `orchestrator-artifacts`' grammar for the deferred observations. As the resolving builder, under current authority (`agent-architect`'s "The user rules the forks and owns the commits"), it routes each observation into an existing open task's spec or onto an existing phase; when none fits, it outlines the new phase that is needed and routes the observation onto it, or it dismisses the observation. `[fixed]` records only a repair actually performed. The pins on every occurrence across the task's reviews, the deduplication and the touch counts follow the loaded grammar. A one-off observation is parked when it does not block the goal and is not met again; a repeated or blocking one is considered under the existing policy, and a remark that blocks the merge is repaired before the merge, any repair staying within authority as that same section reads it. The remarks of any other review of the phase, an external one on a pull request or a razor's, the builder disposes of as it does the deferred observations; the disposition is answered in the pull request's thread, and a remark routed onto a phase is recorded in that phase's note.
+After a phase lands, the builder reads its deferred observations through the orchestrator's command `show`, decides each one that has no disposition, and deposits those decisions through the command `dispose`, which records them. Each is decided as one of three:
 
-Every disposition edit — a marker on a review file, a routing into a task spec or onto a phase, a newly outlined phase, a performed repair — is the hand's by `agent-architect`'s test, since the hand could write it from the review files and the order, so it goes as an apply work-order through your editor, authorized as `agent-architect`'s "The user rules the forks and owns the commits" has it. Closure neither requires implementing every remark at once nor adds a new review or a new user gate. Committing the closure results follows "The head that holds the run".
+- **fixed**: repaired now. It records only a repair actually made. A remark that blocks the merge is repaired before the merge, and a small repair is often cheaper than a route.
+- **routed**: written, with its content, into an open task's spec or into the note of a phase that is still open; where no open phase fits, the builder outlines the phase that is needed and routes the remark onto it. It records only a remark actually written at its target. The phase must still be open, because a remark routed onto a landed one reads as disposed and leaves with that phase's note at the next prune, with no signal.
+- **dismissed**: moot, stale or already handled, or not this work's to do. The disposition keeps no reason, so a dismissed remark that is real for someone else is told to them.
+
+No observation is left without a disposition, since an undisposed one blocks the prune; two wordings of one finding are two entries in `show`, and each takes a disposition. The act comes first and the deposit after it: the repair is made or the remark written before the decision is deposited, because a disposition is final and the command opens no target to check it. Repairs and routes stay within the builder's authority, as `agent-architect`'s "The user rules the forks and owns the commits" has it.
+
+The remarks of any other review of the phase, an external one on a pull request or a razor's, are decided the same way but not deposited, since `dispose` takes only what `show` reports. Each is answered where it was made: in the pull request's thread, or to the head that made it.
 
 ## Pull requests
 

@@ -77,7 +77,7 @@ The whole flow is idempotent (a second run is all-skips) and reversible (our lin
 
 `active/` is the curated working set: `active/skills/`, `active/commands/`, and `active/agents/` hold per-item symlinks into `src/`, so only skills actually in use are loaded, not every skill that exists.
 
-The architect’s [runtime mechanics](docs/architect-runtimes.md) require both curated runtime-skill links, the role-skill links `architect-role-builder`, `architect-role-razor`, `architect-role-navigator` and `architect-role-architect`, and entries visible in the actual harness’s skill scope. With per-item directories, expose each selected runtime skill and the role skills individually in `~/.claude/skills/` or `~/.codex/skills/`, preserving the same user-choice and collision handling above. On the Claude surface the hand definitions `editor.md` and `explorer.md` are exposed the same way, individually in `~/.claude/agents/`; the Codex runtime needs no personal entry, since its child reads the canonical definition from the installed source. Inspect the resolved entry rather than assuming that adding an `active/skills/` link updated an existing personal directory. When native skill loading is unavailable, callers read the runtime sibling from their canonical installed source. This does not require replacing native user settings.
+The architect’s [runtime mechanics](docs/architect-runtimes.md) require both curated runtime-skill links, the role-skill links `architect-role-builder`, `architect-role-razor`, `architect-role-navigator` and `architect-role-architect`, and entries visible in the actual harness’s skill scope. With per-item directories, expose each selected runtime skill and the role skills individually in `~/.claude/skills/` or `~/.codex/skills/`, preserving the same user-choice and collision handling above. On the Claude surface the hand definition `editor.md` is exposed the same way, individually in `~/.claude/agents/`; the Codex runtime needs no personal entry, since its child reads the canonical definition from the installed source. Inspect the resolved entry rather than assuming that adding an `active/skills/` link updated an existing personal directory. When native skill loading is unavailable, callers read the runtime sibling from their canonical installed source. This does not require replacing native user settings.
 
 ## Project-specific skills
 
@@ -87,8 +87,8 @@ If a project needs custom skills alongside the generic ones, place them in `.cla
 
 ```
 /aif                 — set up AI context for a project
-/roadmap-outline     — strategic roadmap (high-level milestones)
-/roadmap-decompose   — break milestones into atomic, spec'd tasks
+/roadmap-outline     — strategic roadmap (phases)
+/roadmap-decompose   — break phases into atomic, spec'd tasks
 ```
 
 ## Structure

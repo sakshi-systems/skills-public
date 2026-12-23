@@ -76,16 +76,16 @@ Home — [Architect runtimes](architect-runtimes.md).
 
 ## Orchestrator
 
-Home — `orchestrator-artifacts`, [skill-cycle](sakshi-harness/skill-cycle.md), `orchestrator/docs/concepts/outcomes.md`, `orchestrator/.ai-factory/ARCHITECTURE.md`.
+Home — `orchestrator/docs/shared-services/signals.md`, `orchestrator/docs/shared-services/run-data.md`, `orchestrator/docs/shared-services/resume.md`, [skill-cycle](sakshi-harness/skill-cycle.md), `orchestrator/docs/concepts/outcomes.md`, `orchestrator/.ai-factory/ARCHITECTURE.md`.
 
 - **orchestrator run** — one CLI invocation running a scenario or a script command until it ends or stops.
 - **orchestrator** — the CLI that runs a project's roadmap by its script engine or its scenario engine; its own code judges nothing, every judgment in a run being a role's or a head's.
 - **script engine** — the orchestrator's task flow held in its own code, run by its script commands.
 - **scenario engine** — the orchestrator's engine that carries out a declared scenario's steps, started by `orchestrator run`.
 - **shared services** — the services both engines of the orchestrator rest on.
-- **sidecar** — a task run's status file.
+- **task's record** — what the orchestrator keeps of one task.
 - **PASS signal** — `PLAN_REVIEW_PASS` / `REVIEW_PASS`, a stage's pass marker.
-- **deferred observations** — review remarks left unresolved; unpinned ones block a prune. The heading a program scans, `## Deferred observations`, is a protocol token.
+- **deferred observations** — review remarks left unresolved. The heading a program scans, `## Deferred observations`, is a protocol token.
 - **prune · rescue** — operations: fold `[x]` tasks into Features; repair a task that did not converge to the depth of its root cause.
 - **failure** — a step exhausted its attempt budget without its result: a review cycle without a PASS signal; a verdict about the work.
 - **halt** — the run stops for a cause outside the review cycle (a resource, an infrastructure fault, an operator); not a judgment about the work.
@@ -116,11 +116,10 @@ Home — [multiuser-roadmaps](philosophy/multiuser-roadmaps.md), `roadmap-engine
 
 ## Paired loop
 
-Home — `agent-architect`, `editor` (`src/agents/editor.md`), `explorer` (`src/agents/explorer.md`).
+Home — `agent-architect`, `editor` (`src/agents/editor.md`).
 
 - **architect** — the plan-and-review persona: reasons, decides, drafts work-orders, checks what landed.
 - **editor** — the persistent subagent the architect spawns on first contact and keeps for the session; applies the edits ordered to it, reads independently, and reports back by fact.
-- **explorer** — the persistent subagent a head that writes nothing (the razor, the navigator) keeps as its hand; reads wide, reports facts with their anchors, gives no verdict, and writes only its own snapshot.
 
 ## Roles at birth
 

@@ -1,0 +1,3 @@
+# A skill is a lens
+
+A skill sharpens what a head perceives at the moment of a judgment, and it never prescribes what the head does. So everything that asks to enter a skill is met at the door with one question: does this sharpen perception, or does it prescribe an act? Whether a finished piece of work is a feature, and what it is called, is judgment, and it stays in the lens. Where the table lies, how its row is written and which hash goes into it are mechanics, and they belong to a command, the same for every project. And what differs from one project to the next, its own place for that table, is that project's setting, never a skill's text. What fails the question is not said more gently inside the skill: it is given its home elsewhere, or it is let go.
