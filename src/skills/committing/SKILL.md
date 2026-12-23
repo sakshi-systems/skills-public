@@ -14,6 +14,8 @@ This is an engine: its callers depend on its exact behavior — edits here must 
 
 Whether a head may commit stays with `agent-architect`'s **Default** and **Advance coverage** under [The user rules the forks and owns the commits](../agent-architect/SKILL.md#the-user-rules-the-forks-and-owns-the-commits) and the global CLAUDE.md's [Git](../../global/CLAUDE.md#git). This engine holds how an authorized commit is made.
 
+In a team the builder is the one head that commits, the tree and every head's memory with it, because two heads committing one tree collide. Another head leaves what it changed uncommitted and says so.
+
 ## What a commit takes
 
 Every change in the repository the head works in, every head's memory there included, and, where the project's `.ai-factory` is a link into another repository, the folder it points to, committed in that repository. Nothing in another project's repository.

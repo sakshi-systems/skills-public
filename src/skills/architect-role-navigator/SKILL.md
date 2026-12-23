@@ -47,3 +47,5 @@ The vectors are the navigator's own lens, never rules handed round the team.
 ## What a release is
 
 A release is what the system has become for a reader outside it. Is this a whole for that reader? The answer decides where `---RELEASE---` stands.
+
+The release is the navigator's: it places the bare `---RELEASE---`, in the form `roadmap-engine` gives, says when the release is due, and at the cut writes the release's entry from what landed and gives it to the builder, as [How a release is cut](../../../docs/a-public-surface-the-closed-system-releases-into.md#how-a-release-is-cut) has it.

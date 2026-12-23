@@ -26,7 +26,7 @@ A phase is decomposed once the phase above it has landed, from the code as it th
 
 The builder reads from inside the tasks, which it writes; each head reads from a height of its own. A builder left to its own height sends its peers task specs, and they read at its height instead of their own.
 
-When the builder calls a peer after a step, it brings the phase: what the phase is for, and its tasks as the phase's parts, each by what it does, never by its spec. The peer reads from its own height; a peer that needs a spec opens it itself, through the contract line's `Spec:` tag, and the builder does not paste a spec or its contents into the message.
+The builder calls a peer before a step is written, and brings it the step's question and its ground, never its own answer or a finished phase to approve: what the phase is for, what the step starts from and what it has to decide. A task it names goes by what it does, never by its spec. The peer reads from its own height; a peer that needs a spec opens it itself, through the contract line's `Spec:` tag, and the builder does not paste a spec or its contents into the message.
 
 ## Review in parallel, reconcile before the apply order
 
@@ -40,7 +40,7 @@ The head drafts the apply work-order only for what survives reconciliation, and 
 
 ## The round that runs a planning skill
 
-When a step of the cycle runs a planning skill on the roadmap's surface, the head runs that skill itself, in its own context, as a reading that writes nothing. The planning skills write by default, and the two halves of a pair must not both write the same files: one reading would be written over by the other.
+When a step of the cycle runs a planning skill on the roadmap's surface, the head runs that skill itself, in its own context, as a reading that writes nothing.
 
 The hand receives a `REPORT-ONLY` request that names the skill's canonical resolved path, resolved as `architect-editor-engine`'s "Resolving installed resources" has it, and the skill's arguments. It carries none of the head's findings. The hand runs the skill as an analysis whatever the skill's own default is, because the token that opens the request decides the mode, as `architect-editor-engine`'s "The mode rule" has it.
 

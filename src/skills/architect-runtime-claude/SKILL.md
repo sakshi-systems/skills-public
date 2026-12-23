@@ -13,7 +13,7 @@ allowed-tools: Read Bash Agent SendMessage ListAgents Skill AskUserQuestion
 
 # Architect Runtime — Claude Code
 
-Load this skill after `architect-editor-engine` is resident, when your known harness is Claude Code — the common architect (`src/skills/agent-architect`) and the editor's definition (`src/agents/editor.md`) are its callers, and the engine's § "Resolving installed resources" is the rule that loads it. This is an engine; its callers depend on its exact behavior, and the reverse graph resolves via `` grep -l "architect-runtime-claude" src/skills/*/SKILL.md src/commands/*.md src/agents/*.md ``. A caller in another harness never loads it.
+Load this skill after `architect-editor-engine` is resident, when your known harness is Claude Code — the common architect (`src/skills/agent-architect`) and a hand's definition (`src/agents/<name>.md` — the editor or the explorer) are its callers, and the engine's § "Resolving installed resources" is the rule that loads it. This is an engine; its callers depend on its exact behavior, and the reverse graph resolves via `` grep -l "architect-runtime-claude" src/skills/*/SKILL.md src/commands/*.md src/agents/*.md ``. A caller in another harness never loads it.
 
 ## Own identity
 
@@ -39,7 +39,7 @@ The native `Skill` tool loads a skill by name; an agent definition is raised thr
 
 ## The persistent hand
 
-**First creation.** Raise the hand with `Agent`, with `subagent_type` set to `editor` and the first channel-message as the prompt, its format token literally opening it. After the channel-message, as spawn metadata outside the payload, come the buffer's path and the canonical path of the editor's definition — both supplied by the common caller, both pointers only. Record the returned handle in the buffer. Where the running build exposes `Agent`'s `name:` parameter, pass it too, as an addressing convenience layered on the recorded handle, never the carrier and never a required step: the parameter is absent from some builds and nothing contracts the name's behavior beyond the run.
+**First creation.** Raise the hand with `Agent`, with `subagent_type` set to the hand's definition name, the file stem, without `.md`, of the canonical definition path `agents/<name>.md` the common caller gives, and the first channel-message as the prompt, its format token literally opening it. After the channel-message, as spawn metadata outside the payload, come the buffer's path and that hand's canonical definition path — both supplied by the common caller, both pointers only. Record the returned handle in the buffer. Where the running build exposes `Agent`'s `name:` parameter, pass it too, as an addressing convenience layered on the recorded handle, never the carrier and never a required step: the parameter is absent from some builds and nothing contracts the name's behavior beyond the run.
 
 **Every later round** goes to the same handle via `SendMessage`.
 
