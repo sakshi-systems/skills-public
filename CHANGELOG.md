@@ -6,6 +6,23 @@ Every step under "What to do on upgrade" is a list line that begins with one of 
 - `**machine**`: once on each machine, in the install or in a session already open there;
 - `**project**`: in each project, in its `.ai-factory` or in how its people call the skills.
 
+## v0.15.0 — 2026-12-24
+
+A head that Sakshi holds now knows who it is from the moment it starts. [Sakshi](https://github.com/sakshi-systems/orchestrator-public) is the process that keeps a head's session alive and shows it in Zed, and this is the first version of the skills that works with her.
+
+**What to do on upgrade**
+
+If you do not use Sakshi, there is nothing to do: a head that is told nothing at its start finds its folder and its role as before.
+
+- **machine** — If you use Sakshi, or are about to, take this release before she holds a head. She tells the head its folder and roles in a line at its start, and the skills of v0.14.0 and older do not act on it.
+- **project** — When you give a head to Sakshi, name its roles in the command, one `--role` for each: `sakshi hold <folder> --role builder`, with the model and the effort beside it the first time. She does not read the `Role:` line in the head's buffer. Without `--role` she tells the head that no role is recorded, and the head then works with none, whatever its buffer says.
+
+**What changed**
+
+- **A head takes the folder it is told.** `agent-architect` reads the line `Your folder: … Your roles: …` and goes to that folder, without searching for its session's id. A new session of a head that exists therefore finds its memory, where it used to found a new head. A folder that holds no buffer yet is founded where it was told.
+- **A head takes the roles it is told.** They hold over a `Role:` line in its buffer, and the head removes that line itself. The question under `## Architect personality` stays. Where the record of the roles cannot be read, the head says so, names the file and guesses nothing.
+- **The buffer's template says it too:** a head told its roles at its start carries no `Role:` line.
+
 ## v0.14.0 — 2026-12-23
 
 **What to do on upgrade**
