@@ -6,16 +6,32 @@ Every step under "What to do on upgrade" is a list line that begins with one of 
 - `**machine**`: once on each machine, in the install or in a session already open there;
 - `**project**`: in each project, in its `.ai-factory` or in how its people call the skills.
 
+## v0.16.0 — 2026-12-25
+
+One new skill, `roadmap-outline-fine`, looks at a phase once more after its tasks are written and says whether it is really several smaller phases. The scenarios `decompose` and `ticket` of [the orchestrator](https://github.com/sakshi-systems/orchestrator-public) v1.2.0 call it by its name.
+
+**What to do on upgrade**
+
+- **machine** — Take this release before you run `decompose` or `ticket` of the orchestrator v1.2.0. Nothing refuses if the skill is missing: the run goes on, and that step is answered without it.
+- **machine** — If your `~/.claude/skills` or `~/.codex/skills` holds one link for each skill, add one for `roadmap-outline-fine`. A link to the whole `active/skills` folder needs nothing.
+- **machine** — If you use our global `CLAUDE.md`, know that your agents now run the tests once, before a pull request, and not while they develop. If you want them run more often, say so in the `CLAUDE.md` of your project. A session that is already open keeps the old rule until you start it again.
+
+**What changed**
+
+- **`roadmap-outline-fine` reads a phase through its tasks.** The later tasks of a phase are written by guessing the code that the earlier ones will leave. Where they only move code, the guess holds. Where each changes the logic, it does not, and the skill names the finer phases: the first keeps its tasks. The tasks already written for the others are deleted with their spec files, and what such a phase rests on stays in its note; each gets new tasks once the phase before it has landed. Call it after `/roadmap-decompose` and before `/roadmap-decompose-skeleton`. The planning chain in the global `CLAUDE.md` now names it there.
+- **The global `CLAUDE.md` says when the tests are run:** once, before a pull request, by whoever opens it. There are two exceptions: a large refactoring, where they are run as often as it needs, and a step whose work is the tests themselves.
+- **A task taken out of the roadmap takes its spec with it.** `roadmap-engine` said this of a whole phase alone, and now says it of a single open task too.
+
 ## v0.15.0 — 2026-12-24
 
-A head that Sakshi holds now knows who it is from the moment it starts. [Sakshi](https://github.com/sakshi-systems/orchestrator-public) is the process that keeps a head's session alive and shows it in Zed, and this is the first version of the skills that works with her.
+A head that Sakshi holds now knows who it is from the moment it starts. [Sakshi](https://github.com/sakshi-systems/orchestrator-public) is the process that keeps a head's session alive and shows it in Zed, and this is the first version of the skills that works with him.
 
 **What to do on upgrade**
 
 If you do not use Sakshi, there is nothing to do: a head that is told nothing at its start finds its folder and its role as before.
 
-- **machine** — If you use Sakshi, or are about to, take this release before she holds a head. She tells the head its folder and roles in a line at its start, and the skills of v0.14.0 and older do not act on it.
-- **project** — When you give a head to Sakshi, name its roles in the command, one `--role` for each: `sakshi hold <folder> --model <model> --effort <effort> --role builder`. The model and the effort are required only while the head is not on her list yet. She does not read the `Role:` line in the head's buffer. Without `--role` she tells the head that no role is recorded, and the head then works with none, whatever its buffer says.
+- **machine** — If you use Sakshi, or are about to, take this release before he holds a head. He tells the head its folder and roles in a line at its start, and the skills of v0.14.0 and older do not act on it.
+- **project** — When you give a head to Sakshi, name its roles in the command, one `--role` for each: `sakshi hold <folder> --model <model> --effort <effort> --role builder`. The model and the effort are required only while the head is not on his list yet. He does not read the `Role:` line in the head's buffer. Without `--role` he tells the head that no role is recorded, and the head then works with none, whatever its buffer says.
 
 **What changed**
 

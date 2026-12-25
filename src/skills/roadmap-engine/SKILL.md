@@ -74,6 +74,6 @@ Governing spec: `<path>` § "<Heading>".
 
 **The spec folder:** a task spec or a phase note is a numbered file in the roadmap's spec folder, taking the next number; the folder is `.ai-factory/specs/`, and a named roadmap's is its own, `.ai-factory/specs/<slug>/`, which its `Spec:` and `Phase note:` paths then carry.
 
-**One note, one spec:** a phase has one note and a task one spec, each rewritten in place, the `Spec:` tag unchanged. The note exists before the intro closes on its pointer. Done `[x]` lines and the header of the phase that holds them leave only together, when the whole phase is folded into the features; nothing else removes them. A removed phase takes its note and its open tasks' specs with it, by the paths its `Phase note:` and `Spec:` tokens name.
+**One note, one spec:** a phase has one note and a task one spec, each rewritten in place, the `Spec:` tag unchanged. The note exists before the intro closes on its pointer. Done `[x]` lines and the header of the phase that holds them leave only together, when the whole phase is folded into the features; nothing else removes them. A removed phase takes its note and its open tasks' specs with it, by the paths its `Phase note:` and `Spec:` tokens name. An open task removed alone takes its spec with it the same way.
 
 **The draft:** where a person is in the conversation, the draft is shown before it is saved.

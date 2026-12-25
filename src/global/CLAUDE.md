@@ -60,10 +60,14 @@ Held context decays: a file read hours ago is a description again, and one since
 
 A skill is loaded when its question arises, not when its act begins: the question whether an act may be done arrives with the act on the horizon, and the skill that holds the act answers it too. It is loaded into the current context at least once, and not loaded again. A load is the skill's full text read into this context, by the runtime's own loading facility, since the session's start or its last compact; a compact unloads every skill, so the excerpt of earlier skills it leaves behind is not a load. A needless reload costs context; a missed load fails silently.
 
+## Tests
+
+- **When the tests are run.** Once, before a pull request, by whoever opens it. During development nobody runs them, neither the suite nor a single file. A refactoring at large is the exception: there they are the safety net and are run as often as it needs. A step whose work is the tests themselves, writing them or running them, runs them: there the run is the work.
+
 ## Planning workflow
 
 - **Chat plans; the orchestrator implements.** In a chat session, only plan and write planning artifacts (roadmaps, task specs, docs) — don't touch application code unless the user directly and unambiguously asks for a specific change here. The default is plan-only; implementation is the orchestrator's job, run separately. A session the user's run settings name in a run's role is that run's actor: the run's call in that role carries the user's own word, and the session does the role's work, code included, where a peer's request would not.
 - **Do not drift into coding.** Never start editing code on your own initiative — not mid-session, not after a plan is "done". A vague or implied signal is not a request; if you think code needs changing, say so and ask.
-- **Planning chain.** `/roadmap-outline` → `/roadmap-outline-deep` → `/roadmap-decompose` (plus `/roadmap-decompose-skeleton` on heavy tasks). Every task is two-tier: a contract line in `ROADMAP.md` plus a task spec in `.ai-factory/specs/` (older notes still resolve from `.ai-factory/notes/` via the contract line's `Spec:` tag).
+- **Planning chain.** `/roadmap-outline` → `/roadmap-outline-deep` → `/roadmap-decompose` → `/roadmap-outline-fine` (plus `/roadmap-decompose-skeleton` on heavy tasks). Every task is two-tier: a contract line in `ROADMAP.md` plus a task spec in `.ai-factory/specs/` (older notes still resolve from `.ai-factory/notes/` via the contract line's `Spec:` tag).
 - **Deferred questions mean unfinished planning.** If a session ends with questions "left for the planning stage", the tasks are not ready — keep decomposing and close every question before the roadmap is handed to the orchestrator.
 - **Interface names declare their kind.** When a planning artifact — a contract line, a spec, a skeleton, a work-order, a plan — names a new abstraction, the name carries the language's own interface marker (`I` prefix, `Protocol` suffix, or whatever form the language's convention uses), so a reader tells a contract from a class by the name alone. Where the project's rules pin a specific form, that form is mandatory.
