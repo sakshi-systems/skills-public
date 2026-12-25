@@ -6,7 +6,7 @@ Every step under "What to do on upgrade" is a list line that begins with one of 
 - `**machine**`: once on each machine, in the install or in a session already open there;
 - `**project**`: in each project, in its `.ai-factory` or in how its people call the skills.
 
-## v0.16.0 — 2026-12-25
+## v0.16.0 — 2026-12-26
 
 One new skill, `roadmap-outline-fine`, looks at a phase once more after its tasks are written and says whether it is really several smaller phases. The scenarios `decompose` and `ticket` of [the orchestrator](https://github.com/sakshi-systems/orchestrator-public) v1.2.0 call it by its name.
 
