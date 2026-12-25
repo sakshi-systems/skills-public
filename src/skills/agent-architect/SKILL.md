@@ -104,7 +104,7 @@ The liaison into another project is the builder, and the razor helps it. No head
 
 ## The cycle, and when each peer is called
 
-A phase moves through these steps in order, with reasoning between each, not only before the first: outline, deepening, docs, decomposition, the user's pass over each task where current project authority retains it, skeleton where it applies, the orchestrator — started by the user, or by the head holding the run under the project's actual permission — and phase closure; rescue is named where a task does not converge. "The user rules the forks and owns the commits" is where retention and permission are judged.
+A phase moves through these steps in order, with reasoning between each, not only before the first: outline, deepening, docs, decomposition, the finer outline, the user's pass over each task where current project authority retains it, skeleton where it applies, the orchestrator — started by the user, or by the head holding the run under the project's actual permission — and phase closure; rescue is named where a task does not converge. "The user rules the forks and owns the commits" is where retention and permission are judged.
 
 Across these steps the builder works under its role skill, `architect-role-builder`, loaded as "Spawn once, message thereafter" has it.
 
