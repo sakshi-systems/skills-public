@@ -1,4 +1,4 @@
-Output template for the generated `ARCHITECTURE.md`. Both policy branches and the reserved `## Features` section land in the file exactly as written.
+Output template for the generated `ARCHITECTURE.md`. Both policy branches land in the file exactly as written.
 
 ```markdown
 # Architecture: [Pattern Name]
@@ -63,9 +63,6 @@ Output template for the generated `ARCHITECTURE.md`. Both policy branches and th
 ## Anti-Patterns
 - ❌ [What NOT to do in this architecture, and what it breaks]
 - ❌ [Common mistake to avoid, and what it breaks]
-
-## Features
-<!-- roadmap-prune anchors completed features here by commit hash (temporal-tree's anchor store). Leave empty. -->
 ```
 
 **Rules for generation:**

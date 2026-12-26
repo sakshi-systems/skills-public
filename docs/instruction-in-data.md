@@ -4,7 +4,7 @@ A rule written into the file it governs does not execute. The reader takes it as
 
 ## What it costs, measured
 
-Every handoff this system writes opens with one line: `**Processed:** [ ] — whoever reads this marks it; a marked handoff is spent.` The convention is unambiguous, the action is one character, and `roadmap-prune` has a gate that depends on it.
+Every handoff this system writes opens with one line: `**Processed:** [ ] — whoever reads this marks it; a marked handoff is spent.` The convention is unambiguous and the action is one character.
 
 Across one project's last twenty handoffs, **two carry `[x]`**. Eighteen remain unmarked, including handoffs read, acted on, and superseded days earlier. The two that are marked were marked because a human asked for it in that session's own turn.
 

@@ -126,8 +126,6 @@ Generate the architecture artifact `.ai-factory/ARCHITECTURE.md` with the follow
 
 → read `references/architecture-template.md` and generate the artifact from it, adapted to the project's tech stack and language.
 
-**The generated `ARCHITECTURE.md` MUST end with an empty `## Features` section** reserved for `roadmap-prune`/`temporal-tree` to anchor completed features by commit hash — never omit or pre-fill it.
-
 ### Step 3: Update project CLAUDE.md
 
 Ensure the project's `CLAUDE.md` carries one `## Architecture` pointer line at `.ai-factory/ARCHITECTURE.md`.

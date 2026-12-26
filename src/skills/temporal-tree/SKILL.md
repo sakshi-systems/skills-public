@@ -2,7 +2,7 @@
 name: temporal-tree
 description: >-
   Reconstructs the decision context behind a feature by walking its commit hashes through git
-  history — reads the ## Features table from ARCHITECTURE.md and
+  history — reads the ## Features table from FEATURES.md and
   surfaces the patch, roadmap snapshot, surrounding commits, and plan files at each hash. Invoke
   when the reason behind a pattern is non-obvious or a change touches something
   previously refactored.
@@ -12,15 +12,15 @@ allowed-tools: Read Bash(git *) Glob Grep
 
 # Temporal Tree
 
-`detangle` climbs the spatial tree — leaf to branch to trunk to forest. It answers *where* an element lives in the architecture. `temporal-tree` climbs in the opposite dimension. Given the element under discussion, locate its feature in ARCHITECTURE.md, pull the commit hash that marks its birth, and reconstruct the decision context: the patch, the roadmap snapshot at that moment, the surrounding commits, and the plan files that record the reasoning. Use this skill after detangle has resolved the spatial context and the *why* behind a pattern still isn't clear.
+`detangle` climbs the spatial tree — leaf to branch to trunk to forest. It answers *where* an element lives in the architecture. `temporal-tree` climbs in the opposite dimension. Given the element under discussion, locate its feature in the features table, pull the commit hash that marks its birth, and reconstruct the decision context: the patch, the roadmap snapshot at that moment, the surrounding commits, and the plan files that record the reasoning. Use this skill after detangle has resolved the spatial context and the *why* behind a pattern still isn't clear.
 
 ---
 
 ## Before you start
 
-Read `.ai-factory/ARCHITECTURE.md` and locate the `## Features` table. That table is the entry point for every temporal walk — it maps feature names to space-separated commit hashes anchored by `roadmap-prune`. The table's header is a line that is exactly `## Features`, or `## Features (roadmap-prune vN)` with `N` a number; no other heading is it, even one that begins with the same words, and a file with neither form has no `## Features` table. `roadmap-prune` reads the same header, so the two rules stay the same.
+Read `.ai-factory/FEATURES.md`, or `.ai-factory/ARCHITECTURE.md` where that file does not exist, and locate the `## Features` table. That table is the entry point for every temporal walk — it maps feature names to space-separated commit hashes anchored by the prune. The table's header is a line that is exactly `## Features`, or `## Features (roadmap-prune vN)` with `N` a number; no other heading is it, even one that begins with the same words, and a file with neither form has no `## Features` table.
 
-If no `## Features` table exists in ARCHITECTURE.md (or if ARCHITECTURE.md itself does not exist), stop and tell the user: run `roadmap-prune` first to build the Features table before using this skill.
+If neither file holds a `## Features` table, stop and tell the user: the project's memory has to be pruned first, by the orchestrator's scenario `prune`, which builds the Features table.
 
 ---
 
@@ -30,7 +30,7 @@ From the element under discussion (the argument `$ARGUMENTS`, or the element nam
 
 If the element spans multiple feature rows, start with the most recent one — its hashes are the most directly relevant.
 
-If no matching feature row is found, stop and tell the user: the element either predates the Features table or was never pruned into it. The roadmap may contain older `[x]` tasks that cover it — suggest running `roadmap-prune` to anchor them.
+If no matching feature row is found, stop and tell the user: the element either predates the Features table or was never pruned into it. The roadmap may contain older `[x]` tasks that cover it — suggest a prune, the orchestrator's scenario `prune`, to anchor them.
 
 ---
 
@@ -58,7 +58,7 @@ git -C .ai-factory show <first-hash>:./<roadmap-path>
 
 The snapshot reveals which tasks had just been marked `[x]` (landed with this batch) and which were still `[ ]` (next in line). The boundary between them is where this feature sits in the project timeline — what was being built before it, and what came immediately after.
 
-`temporal-tree` reconstructs the integration-branch, repo-wide pruned history — its entry point is the `## Features` table that `roadmap-prune` builds on the integration branch. A named roadmap may not exist at an old hash.
+`temporal-tree` reconstructs the integration-branch, repo-wide pruned history — its entry point is the `## Features` table that a prune builds on the integration branch. A named roadmap may not exist at an old hash.
 
 ---
 
@@ -114,7 +114,7 @@ After reading all patches and their surrounding context, synthesize: what was th
 After completing the steps, produce a brief temporal context block:
 
 ```
-Feature:  <feature name from ARCHITECTURE.md>
+Feature:  <feature name from the features table>
 Birth:    <first-hash> — <one-line summary of what it introduced>
 Changes:  <subsequent hashes + what shifted, if any; "none" if single-hash>
 Plan:     <plan file path if found, or "none">

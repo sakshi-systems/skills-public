@@ -8,13 +8,21 @@ Every step under "What to do on upgrade" is a list line that begins with one of 
 
 ## v0.17.0 — 2026-12-26
 
-A team can now look back over its closed work before it is cleaned away. The skill `retrospective` says how to look, and a new role, the refactorer, looks at what the code has become. The scenario `retrospective` of [the orchestrator](https://github.com/sakshi-systems/orchestrator-public) v1.3.0 calls both by their names; the skills work without it too.
+A team can now look back over its closed work before it is cleaned away. The skill `retrospective` says how to look, and a new role, the refactorer, looks at what the code has become. The scenario `retrospective` of [the orchestrator](https://github.com/sakshi-systems/orchestrator-public) v1.3.0 calls both by their names.
+
+Cleaning the memory is no longer a skill's work. The orchestrator's new scenario `prune` does it, and the skill `roadmap-prune` keeps what needs judgment: what is a feature, what it is called, and which handoffs and notes have done their work.
 
 **What to do on upgrade**
 
-- **machine** — Take this release before you run `retrospective` of the orchestrator v1.3.0. It calls the skill and the role this release brings.
+- **machine** — Take this release before you run `retrospective` or `prune` of the orchestrator v1.3.0. They call the skills and the role as they are here.
 - **machine** — If your `~/.claude/skills` or `~/.codex/skills` holds one link for each skill, add two: `retrospective` and `architect-role-refactorer`. A link to the whole `active/skills` folder needs nothing.
-- **project** — Make a retrospective before you prune. Without the orchestrator, call `/retrospective`, have the text written into the project's `.ai-factory/retrospectives/<user-slug>/`, where the scenario puts it too, and commit it before anything is removed. An agent now takes up `roadmap-prune` by itself only when a retrospective has read the finished phases, and no longer when they have merely gathered. What the prune does has not changed, and you can still call it by name.
+- **machine** — If you prune by `/roadmap-prune` today, install the orchestrator at v1.3.0 or later. The skill alone removes nothing any more: call it in a chat, and you get rows in the features table and a memory as full as before. If you stay on an older orchestrator, stay on v0.16.0 of the skills for as long as you prune.
+- **project** — Prune by `orchestrator-launch run prune /path/to/project` from now on. It needs a `builder` in the scenario settings of the project; where you have no head for it, a model can play it. Before the first time, know what is different:
+  - it takes every roadmap of the project, everybody's, where the skill took the one you named;
+  - it also removes the rescue reports of the pruned phases, the entries of the chronicle and every head's snapshots but the latest;
+  - it does not wait until every open remark of a review is settled, and it asks you nothing before it commits and pushes;
+  - only what is in git is removed, so everything can be read again, and `.ai-factory` has to be in git for that.
+- **project** — Make a retrospective before you prune, or the experience in what you clean away goes unread. The orchestrator's `retrospective` does both. By hand, call `/retrospective`, have the text written into the project's `.ai-factory/retrospectives/<user-slug>/`, where the scenario puts it too, and then start the prune.
 - **project** — If you want a refactorer, start a new head and give it the role: the line `Role: refactorer` in its buffer, or `--role refactorer` where Sakshi holds it. The heads you have need no change.
 
 **What changed**
@@ -22,6 +30,8 @@ A team can now look back over its closed work before it is cleaned away. The ski
 - **`retrospective` is a way of looking and no procedure.** The closed work is read as a whole and from what was written then, not from what an agent remembers. It asks what the project has become, what came back, where the road turned, and what would be missed once it is gone. It asks for no lesson: a stretch where nothing repeated is an answer too.
 - **The refactorer sees technical debt:** what was once done the cheap way, and who pays for it now. It is called at a retrospective and at no other step, so the reasons each step had do not cloud its eye. It gives an opinion of its own, "not yet" among the answers, and does not set out to rebuild the project.
 - **At a retrospective the builder may read other heads' snapshots:** those of the heads that are not called to it, and it cleans them with the rest. Nobody reads another head's buffer, as before.
+- **`roadmap-prune` is a lens now.** It holds three questions and no procedure: is this a feature, what is it called, has this handoff or note done its work. Finding the commits, removing the files and committing are the scenario's. An undisposed remark no longer stops a prune, so the builder settles each one when a phase is closed; after a prune it can be met only in git.
+- **The features table has a file of its own,** `.ai-factory/FEATURES.md`, so an agent that reads `ARCHITECTURE.md` at its start no longer reads the project's whole history with it. There is nothing to move by hand: the next prune takes the table out of `ARCHITECTURE.md` whole and leaves a link, and until then `temporal-tree` finds it where it stands. `aif-architecture` no longer keeps an empty section for it.
 - **[The page on the retrospective](docs/philosophy/retrospective.md)** says what one is, who reads, what comes of it and when it is held. It used to say that this was not yet defined.
 
 ## v0.16.0 — 2026-12-26
