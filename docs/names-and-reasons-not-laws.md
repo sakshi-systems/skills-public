@@ -34,7 +34,7 @@ Every one was a local answer to a local problem. The sentence was true where it 
 
 ## The harness as a sensor, not a regulator
 
-The parts of this system that work tell the person what is happening and leave the decision with them. Memory is written by the head that learned the thing, in the words of the user. A rescue report is a story told round by round, in plain prose. A review's observations are recorded without blocking the task, and the prune keeps them until someone has dispositioned each. Peers compare one pattern across repositories and report what differs.
+The parts of this system that work tell the person what is happening and leave the decision with them. Memory is written by the head that learned the thing, in the words of the user. A rescue report is a story told round by round, in plain prose. A review's observations are recorded without blocking the task, and the builder decides each one when the phase is closed. Peers compare one pattern across repositories and report what differs.
 
 A law written ahead does the opposite: it decides before the case is known, and it breaks what it governs when the case arrives. Where rules were added, the quality of the work fell; where they were removed, it rose.
 
