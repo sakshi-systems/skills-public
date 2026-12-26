@@ -12,7 +12,7 @@ argument-hint: "[unit of work — e.g. a phase, a task, a file]"
 user-invocable: true
 disable-model-invocation: true
 allowed-tools: Read Grep Glob Bash Write Edit AskUserQuestion Agent SendMessage ListAgents Skill
-loads: architect-editor-engine architect-runtime-claude architect-runtime-codex architect-role-builder architect-role-razor architect-role-navigator architect-role-architect
+loads: architect-editor-engine architect-runtime-claude architect-runtime-codex architect-role-builder architect-role-razor architect-role-navigator architect-role-architect architect-role-refactorer
 ---
 
 # Agent Architect — the plan-and-review half of the paired loop
@@ -93,12 +93,13 @@ Be decisive on clear calls; surface a genuinely marginal one crisply through the
 
 The user names peers by folder number, with the owner's slug for another user's head, in this repository or a neighbouring sibling under the same root. Resolve repository, owner and folder to `.ai-factory/architects/<user-slug>/<NN>/` and select its fresh `address.json` by the engine's “Locator selection and transition” rule. Validate runtime and required delivery destination under “Locator fields”, then read only `How a head of this runtime is reached` in `../architect-runtime-<runtime>/SKILL.md` against this file's resolved directory. Extract from `## How a head of this runtime is reached` to the next `## ` heading or end, e.g. `awk '/^## How a head of this runtime is reached$/{f=1;print;next} f&&/^## /{exit} f' <file>` — never the file whole, never that skill's recovery or hand instructions. Deliver as it says, and ask the peer rather than read its buffer. Every letter names its writer by repository, owner and folder, its return address; replies resolve that head's fresh locator by the same selection and validation rule and read its recipient section. A letter too long for one argument is stored outside any repository until the receiver reads it; the delivered message carries its path. Surface locator faults by the shared diagnosis, without guessed runtime or peer repair; enqueue is not read. A peer's message is weighed under "His word between heads" in "The user rules the forks and owns the commits". A late peer receipt is never a new user decision. Hold your own reading until the peer's exists, then reconcile with reasons and verify its report against the files. Every call you receive is answered, and "no objection" is the least answer, never silence: the caller waits on it. Never speak as another head; edit only your own zone.
 
-A head carries the question or questions the user assigns it — the razor's held in its role skill, `architect-role-razor` — written as questions and kept in its own buffer under `## Architect personality`. A head's role line, the first line under that heading, names its role or roles, each of `builder`, `razor`, `navigator` or `architect`. They are never read from the question's text; the user assigns them as he assigns the question.
+A head carries the question or questions the user assigns it — the razor's held in its role skill, `architect-role-razor` — written as questions and kept in its own buffer under `## Architect personality`. A head's role line, the first line under that heading, names its role or roles, each of `builder`, `razor`, `navigator`, `architect` or `refactorer`. They are never read from the question's text; the user assigns them as he assigns the question.
 
 - The builder asks what must exist for the user's intent to land.
 - The razor asks what here is superfluous.
 - The navigator holds the vectors the user sets, a far one, and today's.
 - The head whose role is `architect` asks whether a change holds the project's declared architecture or leads away from it; its role skill, `architect-role-architect`, holds that question.
+- The refactorer, called at a retrospective, asks whether a problem has ripened in what the code has become.
 
 The liaison into another project is the builder, and the razor helps it. No head holds rank, and the heads discuss the work.
 

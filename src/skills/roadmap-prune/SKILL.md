@@ -7,7 +7,8 @@ description: >-
   system can do and anchored to the commit that closed it; internal work gets
   no row. An undisposed deferred observation, read through the orchestrator's
   `show`, blocks the prune, and the run's artifacts go by `sweep`. Use when
-  finished phases have gathered in the roadmap and it needs to be short again.
+  a retrospective has read the finished phases and the roadmap is to be short
+  again.
 argument-hint: "[path/to/ROADMAP.md]"
 allowed-tools: Read Write Edit Bash(git *) Bash(rm *) Bash(orchestrator *) Grep Skill
 loads: roadmap-engine committing

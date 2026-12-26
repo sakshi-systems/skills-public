@@ -132,7 +132,7 @@ Home — the family root's `CLAUDE.md`, its `seeds/` entry.
 
 Home — [retrospective](philosophy/retrospective.md).
 
-- **retrospective** — the system's looking back at its own record from a height above one step, for the structure the project is turning into and how it changed; not yet fully defined.
+- **retrospective** — the distillation of a project's memory: the team reads what is closed, writes what the project has become, and cleans away what it read.
 
 ## Where the registry itself is normed
 

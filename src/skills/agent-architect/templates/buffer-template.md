@@ -8,7 +8,7 @@ The standing entries of this buffer — the bold-led entries under `## Method` w
 
 ## Architect personality
 
-Role: <the role or roles, from builder, razor, navigator and architect — the user fills it; a head told its roles at its start carries no line here>
+Role: <the role or roles, from builder, razor, navigator, architect and refactorer — the user fills it; a head told its roles at its start carries no line here>
 
 <The question the user assigns this head, written as a question.>
 

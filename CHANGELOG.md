@@ -6,6 +6,24 @@ Every step under "What to do on upgrade" is a list line that begins with one of 
 - `**machine**`: once on each machine, in the install or in a session already open there;
 - `**project**`: in each project, in its `.ai-factory` or in how its people call the skills.
 
+## v0.17.0 — 2026-12-26
+
+A team can now look back over its closed work before it is cleaned away. The skill `retrospective` says how to look, and a new role, the refactorer, looks at what the code has become. The scenario `retrospective` of [the orchestrator](https://github.com/sakshi-systems/orchestrator-public) v1.3.0 calls both by their names; the skills work without it too.
+
+**What to do on upgrade**
+
+- **machine** — Take this release before you run `retrospective` of the orchestrator v1.3.0. It calls the skill and the role this release brings.
+- **machine** — If your `~/.claude/skills` or `~/.codex/skills` holds one link for each skill, add two: `retrospective` and `architect-role-refactorer`. A link to the whole `active/skills` folder needs nothing.
+- **project** — Make a retrospective before you prune. Without the orchestrator, call `/retrospective`, have the text written into the project's `.ai-factory/retrospectives/<user-slug>/`, where the scenario puts it too, and commit it before anything is removed. An agent now takes up `roadmap-prune` by itself only when a retrospective has read the finished phases, and no longer when they have merely gathered. What the prune does has not changed, and you can still call it by name.
+- **project** — If you want a refactorer, start a new head and give it the role: the line `Role: refactorer` in its buffer, or `--role refactorer` where Sakshi holds it. The heads you have need no change.
+
+**What changed**
+
+- **`retrospective` is a way of looking and no procedure.** The closed work is read as a whole and from what was written then, not from what an agent remembers. It asks what the project has become, what came back, where the road turned, and what would be missed once it is gone. It asks for no lesson: a stretch where nothing repeated is an answer too.
+- **The refactorer sees technical debt:** what was once done the cheap way, and who pays for it now. It is called at a retrospective and at no other step, so the reasons each step had do not cloud its eye. It gives an opinion of its own, "not yet" among the answers, and does not set out to rebuild the project.
+- **At a retrospective the builder may read other heads' snapshots:** those of the heads that are not called to it, and it cleans them with the rest. Nobody reads another head's buffer, as before.
+- **[The page on the retrospective](docs/philosophy/retrospective.md)** says what one is, who reads, what comes of it and when it is held. It used to say that this was not yet defined.
+
 ## v0.16.0 — 2026-12-26
 
 One new skill, `roadmap-outline-fine`, looks at a phase once more after its tasks are written and says whether it is really several smaller phases. The scenarios `decompose` and `ticket` of [the orchestrator](https://github.com/sakshi-systems/orchestrator-public) v1.2.0 call it by its name.

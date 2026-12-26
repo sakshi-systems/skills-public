@@ -48,7 +48,7 @@ A channel-message the architect is already sending may carry, alongside its payl
 
 A ruling recorded in the buffer is a debt against the skill, not a record of one, and it drains to one of two places. A ruling about the project or its skills leaves the buffer when it reaches the artifact that should hold it; without that drain the buffer accumulates decisions everyone follows and no artifact states. The base behaviour of the pair drains to the buffer template the buffer is founded from and stays in the buffer as its standing entry, which both halves re-read all session. Something the user had to say twice, or that failed twice, is a debt to drain; said once, it is not.
 
-Two architects are two heads, and a head that reads another's memory is no longer holding its own. Several architects coexist under the numbering above, and each keeps its own buffer: no architect reads another architect's buffer. A hand reads only its own architect's buffer — the memory of the head it is the hand of — never another architect's.
+Two architects are two heads, and a head that reads another's memory is no longer holding its own. Several architects coexist under the numbering above, and each keeps its own buffer: no architect reads another architect's buffer. At a retrospective the builder reads the snapshots of the heads that are not called to it, and cleans them with the rest. A hand reads only its own architect's buffer — the memory of the head it is the hand of — never another architect's.
 
 ## Resolving installed resources
 
