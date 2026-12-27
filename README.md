@@ -47,7 +47,7 @@ If a project needs custom skills alongside the generic ones, place them in `.cla
 
 ## Structure
 
-Our skills live under `src/skills/` (commands under `src/commands/`); `active/` symlinks the curated working set. A head's hand is distributed as a skill like the rest, `agent-hand`, which starts the session Sakshi holds beside the head. Each skill is a directory containing a `SKILL.md` (frontmatter + instructions) and optional `references/`, `scripts/`, and `templates/` subdirectories.
+Our skills live under `src/skills/` (commands under `src/commands/`); `active/` symlinks the curated working set. A head's hand is a session Sakshi starts and holds beside the head; the skill that session loads, `agent-hand`, is distributed like the rest. Each skill is a directory containing a `SKILL.md` (frontmatter + instructions) and optional `references/`, `scripts/`, and `templates/` subdirectories.
 
 ## Origins
 

@@ -2,11 +2,12 @@
 name: architect-role-builder
 description: >-
   The builder's acts in the architect↔editor paired loop: preparing a phase's
-  steps, holding an orchestrator run through its actual outcome with the commits
-  around it, closing a phase by disposing of its deferred observations, and
-  marking a group's pull request in the roadmap. A pipeline handed to the head
-  is one occasion of these acts; the ordinary chat cycle, with none handed, is
-  another.
+  steps, calling the peers where no scenario does, the user's pass over each
+  task, composing an apply work-order, holding an orchestrator run through its
+  actual outcome with the commits around it, closing a phase by disposing of its
+  deferred observations, and marking a group's pull request in the roadmap. A
+  pipeline handed to the head is one occasion of these acts; the ordinary chat
+  cycle, with none handed, is another.
 argument-hint: "[none — loaded by agent-architect]"
 user-invocable: false
 disable-model-invocation: false
@@ -26,25 +27,19 @@ A phase is decomposed once the phase above it has landed, from the code as it th
 
 The builder reads from inside the tasks, which it writes; each head reads from a height of its own. A builder left to its own height sends its peers task specs, and they read at its height instead of their own.
 
-The builder brings a peer it calls the step's question and its ground: what the phase is for, what the step starts from and what it has to decide. A task it names goes by what it does, never by its spec. The peer reads from its own height; a peer that needs a spec opens it itself, through the contract line's `Spec:` tag, and the builder does not paste a spec or its contents into the message.
+The builder brings a peer it calls the step's draft, with its question and its ground beside it: what the phase is for, what the step starts from and what it has to decide. A task it names goes by what it does, never by its spec. The peer reads from its own height; a peer that needs a spec opens it itself, through the contract line's `Spec:` tag, and the builder does not paste a spec or its contents into the message.
 
-## Review in parallel, reconcile before the apply order
+## The cycle in conversation
 
-The builder's planning steps are judgment targets, as `agent-architect`'s "A judgment target" has the term, and the head reads each in pair with its editor. The head and its editor read the target independently and in parallel, each to the end of its own question's chain. The request to the editor carries the target and none of the head's findings, and no conclusion to confirm; the editor's independent reading counts as corroboration whoever authored the request.
+In a conversation with no scenario, the builder calls the razor at each step, and the architecture head and the navigator at the outline, at decomposition and at a rescue, the navigator only while it is not paused; where a scenario runs, its calls are its own.
 
-The head holds its conclusions until both readings and the editor's report exist, and no answer and no apply work-order is given before the two readings are reconciled. Holding the announcement protects the second reader's independence: that pass is signal only while it is uncontaminated by the head's, and once the head's reading has been released in any form, the editor's agreement can no longer be told from an echo.
+Where current project authority retains the user's pass over each task, as `agent-architect`'s "The user rules the forks and owns the commits" has it, the builder explains each task to the user, why it exists and whether the code is ready for it; a retained pass is the user's, never replaced by the hand's work or by a peer's agreement.
 
-Then the head reconciles: it concedes where the editor's catch is sharper and says why, holds where the principle says so and says why, and presents its own reading with a summary of the editor's. For a review the reconciliation is adversarial: it names the specific, plantable failure rather than a vague caution, and it hunts propagation gaps, a decision taken earlier that never reached a file it should have.
+## Composing the apply work-order
 
-The head drafts the apply work-order only for what survives reconciliation, and only once the apply is authorized as `agent-architect`'s "The user rules the forks and owns the commits" has it; reconciliation remains required under that authority.
+An `APPLY-EDIT` work-order carries the decided edits once they are authorized — the user confirms them directly, or an applicable choice covers them, as `agent-architect`'s "The user rules the forks and owns the commits" has it. Resolve scope questions under that same decision authority: decide clear calls and bring genuinely marginal forks to the user.
 
-## The round that runs a planning skill
-
-When a step of the cycle runs a planning skill on the roadmap's surface, the head runs that skill itself, in its own context, as a reading that writes nothing.
-
-The hand receives a `REPORT-ONLY` request that names the skill and its arguments. It carries none of the head's findings. The hand runs the skill as an analysis whatever the skill's own default is, because the token that opens the request decides the mode, as `architect-editor-engine`'s "The mode rule" has it.
-
-The two readings are then reconciled as "Review in parallel, reconcile before the apply order", above, has it. What the reconciliation settles is read from files, the roadmap and the code, so writing it is the hand's work: it goes as an `APPLY-EDIT` order, authorized as `agent-architect`'s "The user rules the forks and owns the commits" has it.
+The apply work-order names what a sentence must say and where it goes — the meaning and the place — and does not compose the sentence: the text is written by the editor, who has the file open. A writer looking at the passage does not restate what already stands beside it, and composing a replacement blind — for a file you do not have open — is exactly how that restatement happens. What stops is composing prose for a file you have not got open; what does not stop is pinning the values the edit turns on: a path, a number, a literal that must appear verbatim, an anchor a match is asserted against — these are the thing itself, not a description of it, and stay pinned in the order. An anchor is addressed by name — a heading, a bolded rule, a symbol, a unique string — never a position. State the guardrails — what NOT to touch, a collision-safe method where order matters; and an explicit **"do not commit."** Leave the mechanical steps to the editor — it does the obvious unprompted, and over-told steps only drift.
 
 ## The head that holds the run
 

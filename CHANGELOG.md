@@ -6,18 +6,24 @@ Every step under "What to do on upgrade" is a list line that begins with one of 
 - `**machine**`: once on each machine, in the install or in a session already open there;
 - `**project**`: in each project, in its `.ai-factory` or in how its people call the skills.
 
-## v0.19.0 — 2026-12-27
+## v0.19.0 — 2026-12-28
 
 A head's hand is now a session of its own, which [Sakshi](https://github.com/sakshi-systems/orchestrator-public) holds beside the head. It has a folder and an address, it is compacted and started again as a head is, and you can write to it in its window. The head no longer raises a subagent, remembers its handle and replaces it.
 
-**How far this was tried.** The skills were read by several agents against what they replace. Two hands, an editor and an explorer, were started by them by hand in a throwaway project: each knew which one it was, the editor carried out an order, the explorer declined it and reported, and each wrote a snapshot when asked. No hand held by Sakshi has been tried yet: that takes the Sakshi release after `sakshi-v0.7.0`.
+A head also starts in six lines now. Where its folder is, which roles it has and where its hand is, it hears from Sakshi and no longer works out for itself. So from this release on a head needs Sakshi.
+
+**How far this was tried.** The skills were read by several agents against what they replace. Two hands, an editor and an explorer, were started by them by hand in a throwaway project: each knew which one it was, the editor carried out an order, the explorer declined it and reported, and each wrote a snapshot when asked. A head on Claude that `sakshi-v0.7.0` holds went through the short start after a compaction and had its folder, its roles and its memory. Not tried yet: a hand that Sakshi holds and that starts by these skills.
 
 **What to do on upgrade**
 
-- **machine** — From this release on a head has a hand only where Sakshi gives it one, and `sakshi-v0.7.0` does not do that yet. Until you have the release of his that does, your heads work without a hand. If you want to keep the hand a head raises for itself, or you do not run Sakshi, stay on v0.18.0.
+- **machine** — If you do not run Sakshi, stay on v0.18.0. A head started without him is told no folder, and it no longer looks for one.
+- **machine** — Have `sakshi-v0.7.0` or newer before you take this release. It tells a head its folder and its roles, and its command `sakshi team` is how a head now finds another head.
+- **machine** — If you have heads outside Sakshi, give each to him before you start it again: close its session where it runs, then call `sakshi hold <the head's folder> --session <its id> --runtime <runtime> --model <model> --effort <effort> --role <role>`. A line `Role:` in a head's buffer is no longer read, so name its roles here.
+- **machine** — For hands, install `sakshi-v0.8.0` after this release and not before it, and follow its own entry. Until then your heads work without a hand. If you want to keep the hand a head raises for itself, stay on v0.18.0.
 - **machine** — If your `~/.claude/agents` is a link to our `active/agents`, remove the link: the folder is gone, and the link leads nowhere. If it is a folder of your own, remove the links `editor.md` and `explorer.md` from it.
 - **machine** — If your `~/.claude/skills` or `~/.codex/skills` holds one link for each skill, add `agent-hand`. A link to the whole `active/skills` folder needs nothing.
-- **project** — If a head's buffer records the handle of its hand, have the head take that entry out. The handle leads to a subagent the skills no longer know; where a hand is, the head is told at its start.
+- **project** — Call `sakshi team <repository>` and see that each head has its roles. Where one is missing, give it by `sakshi hold <the head's folder> --role <role>`, with every role the head has.
+- **project** — If a head's buffer records the handle of its hand, have the head take that entry out, and a line `Role:` with it. The handle leads to a subagent the skills no longer know; where a hand is, the head is told at its start.
 
 The snapshots of earlier hands, in the folder `editor/` of each head, stay where they are. The new hand takes the latest of them as its own memory.
 
@@ -25,8 +31,13 @@ The snapshots of earlier hands, in the folder `editor/` of each head, stay where
 
 - **`agent-hand`** is a new skill, the start of a hand. Sakshi calls it, or you do; a head does not. There are still two kinds, and the roles of the head say which one it is: the hand of a builder, or of a head with no role, is the editor and makes the changes it is ordered to make. Every other head's hand is the explorer, which reads and reports and changes nothing. The two agent definitions, `editor` and `explorer`, are gone.
 - **Head and hand write each other letters,** as two heads do, so they can run on different runtimes. An order from its own head is the hand's work, code included. What you write to a hand yourself is your word, as with any head.
-- **What a hand runs on is no longer written in the skills.** The model and the effort stood in the two definitions and in the Codex skill; they become a setting of Sakshi's.
+- **What a hand runs on is no longer written in the skills.** The model and the effort stood in the two definitions and in the Codex skill; they are a setting of Sakshi's, `hand`, since `sakshi-v0.8.0`.
+- **`agent-architect` is much shorter.** It no longer searches for a head's folder, asks you for a role or reads the old address file `address.md`. What only a builder does has moved into `architect-role-builder`: ordering a change from the hand, calling the other heads in a conversation, and going through the tasks with you.
+- **The builder drafts a step with its hand, and the other heads read the draft.** Before, the head and its hand each read the same thing on their own and then compared.
+- **The refactorer is called at a retrospective alone,** and now declines any other call and says why. What it has read along the way it no longer sees from outside.
 - **The set-up no longer lays hooks into your Claude settings.** The line with your slug and the line after a compaction come with Sakshi, since `sakshi-v0.7.0`. What you have laid already can stay: it still serves the sessions you open in a terminal.
+- **The set-up no longer asks for `idleCompaction` either.** A Claude head that Sakshi holds is started with `DISABLE_AUTO_COMPACT=1`, which turns that compaction off for it. If you have set the key, leave it: it still guards the sessions you keep in Zed without Sakshi.
+- **[The list of reserved words](docs/reserved-words.md)** has an entry for "head", a session with a folder and a memory of its own, and opens with its rule in a few lines.
 - **[The page on the cycle](docs/sakshi-harness/skill-cycle.md)** keeps the order of the steps, and for what a step reads and asks it links to the skill of that step.
 
 ## v0.18.0 — 2026-12-27

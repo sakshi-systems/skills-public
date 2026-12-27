@@ -2,19 +2,11 @@
 
 # Reserved words — the shared vocabulary of the sakshi system
 
-A project family this size needs a fixed vocabulary: one set of concepts, each with exactly one name, none named twice. This file is that vocabulary's registry — it aligns the names and meanings of concepts shared across skills, skill descriptions and system docs, so they speak with one voice. What is **reserved** is the *meaning*, not the spelling: each entry binds a concept to its one name, and the name to its one concept. The terms themselves are ordinary English, written by ordinary prose rules — capitalized where a sentence capitalizes, hyphenated where English hyphenates. A term is not a token, and no text is ever swept for its typography.
+One meaning, one word; one word, one meaning. A concept shared by our skills and docs is called by its name here and by no other, and that name is used for nothing else. Where this binds, and where the words are only at hand, is in [using-the-language](using-the-language.md).
 
-It is a **contract** with a precise scope: **the product we author — skill bodies, skill descriptions, and the docs that specify the system — calls each concept by its registry name**: no synonyms, no repurposing. Working text the system produces at runtime (plans, plan-reviews, reviews) and the free prose inside individual roadmaps and specs is ordinary language — the vocabulary sharpens it, never polices it — and what the system *reads* is mapped by context, never bound: a user may type "milestone", and the agent maps it to the intended meaning, as it already does well. Where the vocabulary binds and where it is only available is its own discipline — [using-the-language](using-the-language.md); a reserved word is never banned from working text.
+An entry gives the name and points to its home, where the thing itself is defined.
 
-The rule is bidirectional: **one meaning, one word** — a concept is never named two ways — and **one word, one meaning** — a reserved word is never repurposed for another concept.
-
-An idea's importance or novelty alone does not make it part of that shared language. Rulings and working arrangements local to a conversation remain part of its context; naming them there does not turn them into registry entries.
-
-A term takes a qualifier only when the qualifier does work — resolving a collision ("spec" → "task spec" / "governing spec") or telling apart members of a family sharing a stem ("skill description" / "skill description field"). A word already unambiguous within the set stays single (leaf, map, walk, seam); length is spent only where it buys disambiguation.
-
-**Fixed-form strings are a different axis.** Names a machine resolves — skill and directory names (`task-rescue`), file paths, frontmatter fields (`loads:`, `description:`), and the protocol tokens a program scans (`PLAN_REVIEW_PASS`, `## Deferred observations`) — are identifiers, not vocabulary: they stay byte-exact because code depends on the characters, whatever the surrounding prose does. The discipline is in [using-the-language](using-the-language.md) § "Protocol tokens are a different axis".
-
-The registry is not a second home for meanings. It fixes the **name** of a concept — which must recur — and points to the name's one home, where the fact is defined; it indexes names, it never re-homes facts. This is the vocabulary rule applied to the vocabulary itself: reinforce the word, never copy the fact.
+A word enters because several of our texts share the concept, not because the idea is new or important.
 
 ## Roadmap artifacts
 
@@ -118,7 +110,7 @@ Home — [multiuser-roadmaps](philosophy/multiuser-roadmaps.md), `roadmap-engine
 
 Home — `agent-architect`, [`agent-hand`](../src/skills/agent-hand/SKILL.md).
 
-- **architect** — the plan-and-review persona: reasons, decides, drafts work-orders, checks what landed.
+- **head** — a session with a folder and a memory of its own, with the roles the person gives it, if any: reasons, decides, and checks what landed.
 - **editor** — the hand of the builder, and of a head with no role: a session beside its head's own; applies the edits ordered to it, reads independently, and reports back by fact.
 - **explorer** — the hand of every other head: reads wide, reports facts with their anchors, gives no verdict, and writes only its own snapshot.
 
@@ -133,7 +125,3 @@ Home — the family root's `CLAUDE.md`, its `seeds/` entry.
 Home — [retrospective](philosophy/retrospective.md).
 
 - **retrospective** — the distillation of a project's memory: the team reads what is closed, writes what the project has become, and cleans away what it read.
-
-## Where the registry itself is normed
-
-Names here are pointers; the facts live at their homes. The vocabulary rule the registry grows from is in [skill-description-field](skill-description-field.md) ("Weight through repetition"); one home per fact and grounding are in the global CLAUDE.md § "Grounding claims" and [context-tree](philosophy/context-tree.md).

@@ -28,6 +28,8 @@ Debt is told from ugliness by what it costs: ugly code that nobody has to touch 
 
 The refactorer was not there when the steps were taken, so the reasons each of them had do not cloud its eye. It reads the code itself, and the record is its map to it.
 
+It is called at a retrospective alone: a phase or a task it has read along the way is one it no longer sees from outside, so it declines such a call and says why.
+
 ## The answer
 
 The answer is an opinion of its own, in whatever form it takes. It does not set out to rebuild the project, and whether the docs are rewritten is for the person to decide.

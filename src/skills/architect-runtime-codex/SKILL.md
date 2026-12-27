@@ -20,9 +20,9 @@ Read `CODEX_THREAD_ID` from your own execution environment, for example `printen
 
 ## Locator
 
-Publish only your own folder's `address.json` under `architect-editor-engine`'s “Locator selection and transition” contract. Build a fresh object from your own nonempty observed `CODEX_THREAD_ID`: `{"session-id": <CODEX_THREAD_ID>, "runtime": "codex"}`. There is no Claude destination field. Do not merge old fields. With no uniquely observed id, report the identity observation and preserve the known locator, or leave it unwritten where there is none yet.
+Publish only your own folder's `address.json` under `architect-editor-engine`'s “Locator publication” contract. Build a fresh object from your own nonempty observed `CODEX_THREAD_ID`: `{"session-id": <CODEX_THREAD_ID>, "runtime": "codex"}`. There is no Claude destination field. Do not merge old fields. With no uniquely observed id, report the identity observation and preserve the known locator, or leave it unwritten where there is none yet.
 
-Serialize the complete fresh object with a JSON serializer, such as Python's `json.dump`, into a uniquely named temporary file in your own folder, such as `tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=<own folder>, delete=False)`. Close the completed file before atomically replacing `address.json` with it using `os.replace`. Only after that replacement succeeds, remove that same folder's legacy `address.md` if present. If preparation, serialization or replacement fails, report it, clean up only your temporary file, and preserve the previous published locator and legacy file. If legacy removal fails, report that failure with the valid JSON remaining authoritative. No in-place truncation of the published locator is part of this procedure.
+Serialize the complete fresh object with a JSON serializer, such as Python's `json.dump`, into a uniquely named temporary file in your own folder, such as `tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=<own folder>, delete=False)`. Close the completed file before atomically replacing `address.json` with it using `os.replace`. If preparation, serialization or replacement fails, report it, clean up only your temporary file, and preserve the previous published locator. No in-place truncation of the published locator is part of this procedure.
 
 ## Loading skills and resources
 
@@ -32,6 +32,6 @@ Use native skill invocation where the harness exposes it; otherwise fall back as
 
 A sender reaching a Codex head reads this section alone.
 
-Dispatch with the native argv `codex queue --thread <session-id> --message <text>`, without `--resume`, using the recipient's fresh `session-id` and the text as one uninterpolated argument. A letter too long for one argument travels as its path, as `agent-architect` § "Working with another architect" states.
+Dispatch with the native argv `codex queue --thread <session-id> --message <text>`, without `--resume`, using the recipient's fresh `session-id` and the text as one uninterpolated argument. A letter too long for one argument travels as its path: it is stored outside any repository until the receiver reads it.
 
 A successful queue is evidence of enqueue, not of the receiver's read or reply. An unavailable or failed dispatch is reported, never rerouted.
