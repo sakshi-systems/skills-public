@@ -15,7 +15,7 @@ allowed-tools: Read Grep Glob Bash
 
 # Architect Role — Navigator
 
-`agent-architect` (`src/skills/agent-architect`) is the caller of this skill; its caller depends on its exact behavior, and the reverse graph resolves via `` grep -l "architect-role-navigator" src/skills/*/SKILL.md src/commands/*.md src/agents/*.md ``.
+`agent-architect` (`src/skills/agent-architect`) is the caller of this skill; its caller depends on its exact behavior, and the reverse graph resolves via `` grep -l "architect-role-navigator" src/skills/*/SKILL.md src/commands/*.md ``.
 
 ## What a vector is
 

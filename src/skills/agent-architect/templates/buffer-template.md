@@ -1,6 +1,6 @@
 # Buffer template — the architect's memory at founding
 
-This is the starting shape of a newly founded architect's buffer. The step "Spawn once, message thereafter" in `agent-architect/SKILL.md` copies it into a new buffer file from the `# Architect buffer` heading down, and at every start that finds an existing folder reads the standing entries under `## Method` again, to bring the buffer's entries to the buffer template's text.
+This is the starting shape of a newly founded architect's buffer. The step "Your start" in `agent-architect/SKILL.md` copies it into a new buffer file from the `# Architect buffer` heading down, and at every start that finds an existing folder reads the standing entries under `## Method` again, to bring the buffer's entries to the buffer template's text.
 
 # Architect buffer — <this folder's number>
 

@@ -116,11 +116,11 @@ Home — [multiuser-roadmaps](philosophy/multiuser-roadmaps.md), `roadmap-engine
 
 ## Paired loop
 
-Home — `agent-architect`, `editor` (`src/agents/editor.md`), `explorer` (`src/agents/explorer.md`).
+Home — `agent-architect`, [`agent-hand`](../src/skills/agent-hand/SKILL.md).
 
 - **architect** — the plan-and-review persona: reasons, decides, drafts work-orders, checks what landed.
-- **editor** — the builder's hand: the persistent subagent the builder spawns on first contact and keeps for the session; applies the edits ordered to it, reads independently, and reports back by fact.
-- **explorer** — the persistent hand of every head but the builder: reads wide, reports facts with their anchors, gives no verdict, and writes only its own snapshot.
+- **editor** — the hand of the builder, and of a head with no role: a session beside its head's own; applies the edits ordered to it, reads independently, and reports back by fact.
+- **explorer** — the hand of every other head: reads wide, reports facts with their anchors, gives no verdict, and writes only its own snapshot.
 
 ## Roles at birth
 

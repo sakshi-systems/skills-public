@@ -16,7 +16,7 @@ loads: committing
 
 # Architect Role — Builder
 
-`agent-architect` (`src/skills/agent-architect`) is the caller of this skill; its caller depends on its exact behavior, and the reverse graph resolves via `` grep -l "architect-role-builder" src/skills/*/SKILL.md src/commands/*.md src/agents/*.md ``.
+`agent-architect` (`src/skills/agent-architect`) is the caller of this skill; its caller depends on its exact behavior, and the reverse graph resolves via `` grep -l "architect-role-builder" src/skills/*/SKILL.md src/commands/*.md ``.
 
 A pipeline is the phase range the user hands to a responsible builder, prepared, executed and closed as a whole: the builder prepares each phase with its peers, starts the authorized orchestrator runs, assesses their outcomes and closes the phases, deferred observations included.
 
@@ -42,7 +42,7 @@ The head drafts the apply work-order only for what survives reconciliation, and 
 
 When a step of the cycle runs a planning skill on the roadmap's surface, the head runs that skill itself, in its own context, as a reading that writes nothing.
 
-The hand receives a `REPORT-ONLY` request that names the skill's canonical resolved path, resolved as `architect-editor-engine`'s "Resolving installed resources" has it, and the skill's arguments. It carries none of the head's findings. The hand runs the skill as an analysis whatever the skill's own default is, because the token that opens the request decides the mode, as `architect-editor-engine`'s "The mode rule" has it.
+The hand receives a `REPORT-ONLY` request that names the skill and its arguments. It carries none of the head's findings. The hand runs the skill as an analysis whatever the skill's own default is, because the token that opens the request decides the mode, as `architect-editor-engine`'s "The mode rule" has it.
 
 The two readings are then reconciled as "Review in parallel, reconcile before the apply order", above, has it. What the reconciliation settles is read from files, the roadmap and the code, so writing it is the hand's work: it goes as an `APPLY-EDIT` order, authorized as `agent-architect`'s "The user rules the forks and owns the commits" has it.
 

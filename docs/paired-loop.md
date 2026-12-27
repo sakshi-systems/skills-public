@@ -1,10 +1,10 @@
 # The paired loop — one memory, three faculties
 
-An architect and its editor are not a specification and its auditor: one working memory with three faculties — a head that decides, a memory that holds what is settled, hands that touch and write — differing not in what they know but in what each may do with it. The shared memory is the architect's buffer; its shape and rules live in the engine both halves load at birth, and the architect's own skill points there rather than restating them.
+An architect and its editor are not a specification and its auditor: one working memory with three faculties — a head that decides, a memory that holds what is settled, hands that touch and write — differing not in what they know but in what each may do with it. The shared memory is the architect's buffer; its shape and rules live in the engine both halves load at their start, and the architect's own skill points there rather than restating them.
 
 ## What the memory holds, and who holds it
 
-The head is the buffer's only writer; the hand reads it in full and never writes to it — that is what makes the memory the link between the two halves. A hand's own history ends without a signal when the hand dies, and a hand asked to recall what it no longer carries answers confidently rather than truly, so it is asked to read, never to recall.
+The head is the buffer's only writer; the hand reads it in full and never writes to it — that is what makes the memory the link between the two halves. A hand asked to recall what a compact has taken from it answers confidently rather than truly, so it is asked to read, never to recall.
 
 Each half writes its own snapshot, for the same reason: only whoever held a context can report on its conversation. The head's is about the conversation, or is pressed out of the buffer when the buffer has to be cut; the hand's is about its own work — the files it knows, the traps in the material, its own errors.
 
@@ -13,6 +13,10 @@ The same reason decides who writes anything: whoever holds the source writes. He
 The hand's work stays with the hand. The hand is the second reader that reaches the files, whoever writes. It writes with the destination open, so what it drafts is set beside what already stands. It keeps the head free and reachable: «Он - думает… Ты перекидываешь на руку это всё и ты большую часть времени - свободен!» And its labour is the cheaper one. The user's vector says the same: distillation is the head's, execution the hand's.
 
 Two architects are two heads. No architect reads another's buffer, and a hand reads only its own architect's — the same encapsulation the handoffs below are built on.
+
+## The hand beside the head
+
+A head's hand is a session of its own that Sakshi holds beside it (holding heads). [`agent-hand`](../src/skills/agent-hand/SKILL.md) starts it: it is told its folder, `editor/` in the head's own, and its head's roles, which say which [hand](reserved-words.md#paired-loop) it is. The head's start line names the hand's folder, and Sakshi compacts and loads the hand as it does a head. The two write to each other by letter, the head finding the hand by the address in its folder.
 
 ## Authored rounds
 
@@ -28,7 +32,7 @@ The drain has two destinations. A ruling about the project or its skills drains 
 
 ## Where the memory lives
 
-Each architect keeps one folder, `.ai-factory/architects/<user-slug>/<NN>/`, inside its user's own folder — the slug is the user's, derived from git identity as for a named roadmap ([multiuser-roadmaps](philosophy/multiuser-roadmaps.md)) — holding its buffer, its own snapshots, one keeper of its address, and `editor/`, the hand's snapshots, numbered on their own. Each hand snapshot opens with a line naming its writer's handle, in the form ``Writer: `<handle>`, relieved <date>.``; `editor/` is the history of hands, and nothing else lists them — not the keeper a peer reads, not the buffer. Project handoffs stay apart, in the handoff folder — an inbound one from another repository, or a common catch-up for whoever comes next.
+Each architect keeps one folder, `.ai-factory/architects/<user-slug>/<NN>/`, inside its user's own folder — the slug is the user's, derived from git identity as for a named roadmap ([multiuser-roadmaps](philosophy/multiuser-roadmaps.md)) — holding its buffer, its own snapshots, one keeper of its address, and `editor/`, the hand's folder, with the keeper of its own address and its snapshots, numbered on their own. Project handoffs stay apart, in the handoff folder — an inbound one from another repository, or a common catch-up for whoever comes next.
 
 The folder's number, counted within its user's folder, is the head's identity there. Its keeper is the current locator described in [Identity, locator and recovery](architect-runtimes.md#identity-locator-and-recovery), refreshed through the head’s selected runtime. Peers read that keeper, never the buffer.
 
@@ -36,17 +40,13 @@ Invoking the architect with no argument restores its own memory through the [sel
 
 ## How the memory begins, and how it survives
 
-The head writes its own snapshot before a compact, in the same session, and on the user’s snapshot request; the snapshot and the compact are one act. A snapshot may also be pressed out of the buffer when the buffer has to be cut: its first line says so, and it says where things stand, so the highest number is enough for a start. The hand writes its own on replacement. Each half’s current snapshot is selected through the [shared engine’s numbering](../src/skills/architect-editor-engine/SKILL.md#the-architects-buffer).
+The head writes its own snapshot before a compact, in the same session, and on the user’s snapshot request; the snapshot and the compact are one act. A snapshot may also be pressed out of the buffer when the buffer has to be cut: its first line says so, and it says where things stand, so the highest number is enough for a start. The hand is compacted as a head is and writes its own before that. Each half’s current snapshot is selected through the [shared engine’s numbering](../src/skills/architect-editor-engine/SKILL.md#the-architects-buffer).
 
 A head is its session. The chain of compacts in that one session carries what no file does, and the buffer and the snapshots are what a head grows back from, not the head itself. Raised from them in a new session — under another profile, in another runtime — it is a new head with the old one's memory, and it drifts where the compacts held it, even where the behaviour was written to its buffer. In the user's words: the message a compact hands on is an important part of an architect's life, and an architect with a history is a living personality. So a head is kept in its own session and compacted in place. An executor is the opposite case: it lives one task in a fresh session, as the orchestrator's roles do, and that is right for it, while continuity is what a head is for.
 
 Two genres share the occasion and nothing else. A memory snapshot is a half of the pair continuing itself: its reader is whoever continues that half after a break, and the subject of a snapshot of the conversation is the stretch's reasoning. A project handoff is written for whoever comes next: its reader is another agent, its subject is the project's state, and its lifetime ends when it is read.
 
-A snapshot carries, besides that reasoning, how the knowledge was got: the method of any measurement or analysis, or where that method is kept; the shape of what was studied, when its source lies outside the reader's reach — where the source is at hand, a pointer is enough; and pointers to where the detail lives. A conclusion kept without its method cannot be re-checked or redone, and the quality of the snapshots is the quality of the pair's memory. A measurement once survived as its conclusion alone, its scripts in a temporary folder, and came back only from a hand that had been relieved. When a head writes its snapshot it also adds to the project's chronicle a line for each catch or vector turn since the last one — who caught what, where the user turned the vector, a rescue by a link to its report — because before a compact the head holds its whole context anew. The chronicle is the project's own memory, not the skills', and a rescue report lies beside it in the project the rescue repaired; where the chronicle lies is [`architect-editor-engine`](../src/skills/architect-editor-engine/SKILL.md)'s, under "The architect's buffer".
-
-The head replaces its hand before the hand compacts, because a compact loses the pinned values the pair's reliability rests on. The window is the user's decision: from half the hand's context, a firm floor, with no replacement before it, to four fifths, a soft mark, to aim to have replaced by then and not a line to police. Between the two the head picks a break in the work, the end of a unit of work, asks the hand to write its snapshot, then spawns a new hand that reads the buffer and that snapshot — one hand under successive handles. The replacement is the head's quiet act and never a topic for the user: no token counts, no forecasts, no asking; it is named in one line in passing, like a dead hand.
-
-A relieved hand is not dead. While its transcript lives, a message to its handle reaches it with everything it held. Asking one costs its whole context, so the head does it only when it needs what no file carries.
+A snapshot carries, besides that reasoning, how the knowledge was got: the method of any measurement or analysis, or where that method is kept; the shape of what was studied, when its source lies outside the reader's reach — where the source is at hand, a pointer is enough; and pointers to where the detail lives. A conclusion kept without its method cannot be re-checked or redone, and the quality of the snapshots is the quality of the pair's memory. When a head writes its snapshot it also adds to the project's chronicle a line for each catch or vector turn since the last one — who caught what, where the user turned the vector, a rescue by a link to its report — because before a compact the head holds its whole context anew. The chronicle is the project's own memory, not the skills', and a rescue report lies beside it in the project the rescue repaired; where the chronicle lies is [`architect-editor-engine`](../src/skills/architect-editor-engine/SKILL.md)'s, under "The architect's buffer".
 
 ## Working with another architect
 
@@ -72,7 +72,7 @@ Every participating head reads the stage. The liaison into another project is th
 
 Each role lives in a role skill of its own, as [the builder's](#the-builders-pipeline) does, and a head loads the skill of each role it carries. A head's role line, the first line under `## Architect personality`, begins `Role:` and names its role or roles, each of `builder`, `razor`, `navigator`, `architect` or `refactorer`; the user assigns them as he assigns the question, and they are never read from the question's text. The head loads each named role's skill at its start, and a head whose personality holds a question and no role asks the user for it. The word `architect` is only the architecture head's identifier; every head stays an architect in the registry's sense.
 
-A head writes what its work asks for. The navigator places the roadmap's `---RELEASE---` marker itself, bare while the release is open, under the last `---PR---` the release collects, and writes the release text once, at the cut, from what landed. There are two hands. The editor is the builder's, and the builder writes through it. Every other head keeps the explorer: it reads wide, reports facts with the anchor of each claim, gives no verdict, and writes only its own snapshot. The two hands are told apart by what they do, and the head's buffer gives its explorer the head's vectors.
+A head writes what its work asks for. The navigator places the roadmap's `---RELEASE---` marker itself, bare while the release is open, under the last `---PR---` the release collects, and writes the release text once, at the cut, from what landed. There are two kinds of hand. The editor is the hand of the builder, and of a head with no role, and the builder writes through it. Every other head has the explorer: it reads wide, reports facts with the anchor of each claim, gives no verdict, and writes only its own snapshot. The two hands are told apart by what they do, and the head's buffer gives its explorer the head's vectors.
 
 Two heads may also develop a theme rather than trade question and answer. The user gives them a theme; over several turns each argues from its own question, conceding where the other is sharper and pushing back where a principle holds, with a reason either way, and the exchange can land where neither head would have alone. Agreement is a cue to look again, not to stop. What reaches the user is the landing and not a set of opinions, and the user rules on it. Two heads of one character cannot develop a theme; they only agree.
 
@@ -106,19 +106,17 @@ Before judging whether an action is covered, a head reads its own buffer and the
 
 ## Model choices for the Sakshi team
 
-The current working selection for Sakshi's architect team and its hands is:
+The current working selection for Sakshi's architect team is:
 
 | Role | Claude model | Effort | Codex model | Effort |
 |------|--------------|--------|-------------|--------|
 | Builder | Opus | high | `gpt-6.1-sol` | high |
 | Razor | Opus | high | `gpt-6.1-sol` | high |
 | Navigator | Fable | medium | `gpt-6-astra` | medium |
-| Editor | Sonnet | high | `gpt-6.1-sol` | low |
-| Explorer | Sonnet | high | `gpt-6.1-sol` | low |
 
-This is Sakshi's working choice, not a model assignment for every team. The cost intent is economical frequent work by builders, razors and hands, with a more expensive navigator consulted less often. Model diversity complements the heads' assigned questions and the benefit the user observes; it establishes no universal quality ranking. Effort is a separate choice within a model, and the Claude and Codex selections imply no exact equivalence between models.
+This is Sakshi's working choice, not a model assignment for every team. The cost intent is economical frequent work by builders and razors, with a more expensive navigator consulted less often. Model diversity complements the heads' assigned questions and the benefit the user observes; it establishes no universal quality ranking. Effort is a separate choice within a model, and the Claude and Codex selections imply no exact equivalence between models.
 
-Head-session and native editor creation apply the selected model and effort. The Editor row is carried into creation in two places: the [Claude editor definition](../src/agents/editor.md) for Claude, and the first creation of the persistent hand in the [Codex runtime skill](../src/skills/architect-runtime-codex/SKILL.md#the-persistent-hand) for Codex; a change to the row meets both. The Explorer row is carried the same way: the [Claude explorer definition](../src/agents/explorer.md) and the same first creation in the Codex runtime skill. This document is not live configuration: existing sessions do not change model or effort because the table changes. A persistent hand stays through its normal replacement point, and its next creation applies the selection of its row. The orchestrator's internal agent roles retain their separate [agent defaults](https://github.com/sakshi-systems/orchestrator-public/blob/main/docs/reference/configuration.md#agent-defaults).
+Head-session creation applies the selected model and effort. What a hand runs on, its runtime, model and effort, is a setting of Sakshi's. This document is not live configuration: existing sessions do not change model or effort because the table changes. The orchestrator's internal agent roles retain their separate [agent defaults](https://github.com/sakshi-systems/orchestrator-public/blob/main/docs/reference/configuration.md#agent-defaults).
 
 ## Agents of other systems reach ours through the musafir
 
@@ -150,4 +148,4 @@ Who reads a question and who writes its answer is decided by three things, each 
 
 **Where the source lies.** Who writes follows the source, as [What the memory holds](#what-the-memory-holds-and-who-holds-it) says: what lies in the conversation is the head’s to write, what lies in the files is the hand’s.
 
-The round that runs a planning skill on the roadmap's surface is the builder's half. The head runs the step's skill itself, in its own context, as a reading: the planning skills write nothing themselves. The reconciled result is read from files, the roadmap and the code, so it is the hand's to write, as `APPLY-EDIT`. The hand gets the skill's path and its arguments in `REPORT-ONLY` and runs it as an analysis. A step that runs no skill, the docs step, is passed by the two readings alone. The builder's behaviour, this round among it, lives in [the builder's role skill](#the-builders-pipeline).
+The round that runs a planning skill on the roadmap's surface is the builder's half. The head runs the step's skill itself, in its own context, as a reading: the planning skills write nothing themselves. The reconciled result is read from files, the roadmap and the code, so it is the hand's to write, as `APPLY-EDIT`. The hand gets the skill's name and its arguments in `REPORT-ONLY` and runs it as an analysis. A step that runs no skill, the docs step, is passed by the two readings alone. The builder's behaviour, this round among it, lives in [the builder's role skill](#the-builders-pipeline).

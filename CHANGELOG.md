@@ -6,6 +6,29 @@ Every step under "What to do on upgrade" is a list line that begins with one of 
 - `**machine**`: once on each machine, in the install or in a session already open there;
 - `**project**`: in each project, in its `.ai-factory` or in how its people call the skills.
 
+## v0.19.0 — 2026-12-27
+
+A head's hand is now a session of its own, which [Sakshi](https://github.com/sakshi-systems/orchestrator-public) holds beside the head. It has a folder and an address, it is compacted and started again as a head is, and you can write to it in its window. The head no longer raises a subagent, remembers its handle and replaces it.
+
+**How far this was tried.** The skills were read by several agents against what they replace. Two hands, an editor and an explorer, were started by them by hand in a throwaway project: each knew which one it was, the editor carried out an order, the explorer declined it and reported, and each wrote a snapshot when asked. No hand held by Sakshi has been tried yet: that takes the Sakshi release after `sakshi-v0.7.0`.
+
+**What to do on upgrade**
+
+- **machine** — From this release on a head has a hand only where Sakshi gives it one, and `sakshi-v0.7.0` does not do that yet. Until you have the release of his that does, your heads work without a hand. If you want to keep the hand a head raises for itself, or you do not run Sakshi, stay on v0.18.0.
+- **machine** — If your `~/.claude/agents` is a link to our `active/agents`, remove the link: the folder is gone, and the link leads nowhere. If it is a folder of your own, remove the links `editor.md` and `explorer.md` from it.
+- **machine** — If your `~/.claude/skills` or `~/.codex/skills` holds one link for each skill, add `agent-hand`. A link to the whole `active/skills` folder needs nothing.
+- **project** — If a head's buffer records the handle of its hand, have the head take that entry out. The handle leads to a subagent the skills no longer know; where a hand is, the head is told at its start.
+
+The snapshots of earlier hands, in the folder `editor/` of each head, stay where they are. The new hand takes the latest of them as its own memory.
+
+**What changed**
+
+- **`agent-hand`** is a new skill, the start of a hand. Sakshi calls it, or you do; a head does not. There are still two kinds, and the roles of the head say which one it is: the hand of a builder, or of a head with no role, is the editor and makes the changes it is ordered to make. Every other head's hand is the explorer, which reads and reports and changes nothing. The two agent definitions, `editor` and `explorer`, are gone.
+- **Head and hand write each other letters,** as two heads do, so they can run on different runtimes. An order from its own head is the hand's work, code included. What you write to a hand yourself is your word, as with any head.
+- **What a hand runs on is no longer written in the skills.** The model and the effort stood in the two definitions and in the Codex skill; they become a setting of Sakshi's.
+- **The set-up no longer lays hooks into your Claude settings.** The line with your slug and the line after a compaction come with Sakshi, since `sakshi-v0.7.0`. What you have laid already can stay: it still serves the sessions you open in a terminal.
+- **[The page on the cycle](docs/sakshi-harness/skill-cycle.md)** keeps the order of the steps, and for what a step reads and asks it links to the skill of that step.
+
 ## v0.18.0 — 2026-12-27
 
 A head's buffer becomes small, and what no longer fits has a place to go. Heavy work goes through the head's hand, so that you can talk with the head while it runs. And when a team's readers are called to a step is no longer written in the skills: the scenario that runs the step says it.

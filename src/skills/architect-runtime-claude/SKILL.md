@@ -2,10 +2,10 @@
 name: architect-runtime-claude
 description: >-
   Claude Code native mechanics for the architect↔editor paired loop: how a head
-  reads its own session id and name, the locator it writes, how skills and
-  resources load, how the persistent hand is created and messaged, and how
-  a Claude head is reached by a peer.
-argument-hint: "[none — loaded by agent-architect or a hand]"
+  or its hand reads its own session id and name, the locator it writes, how
+  skills and resources load, and how a Claude head or hand is reached by a
+  letter.
+argument-hint: "[none — loaded by agent-architect or agent-hand]"
 user-invocable: false
 disable-model-invocation: false
 allowed-tools: Read Bash Agent SendMessage ListAgents Skill AskUserQuestion
@@ -13,21 +13,21 @@ allowed-tools: Read Bash Agent SendMessage ListAgents Skill AskUserQuestion
 
 # Architect Runtime — Claude Code
 
-Load this skill after `architect-editor-engine` is resident, when your known harness is Claude Code — the common architect (`src/skills/agent-architect`) and a hand's definition (`src/agents/<name>.md` — the editor or the explorer) are its callers, and the engine's § "Resolving installed resources" is the rule that loads it. This is an engine; its callers depend on its exact behavior, and the reverse graph resolves via `` grep -l "architect-runtime-claude" src/skills/*/SKILL.md src/commands/*.md src/agents/*.md ``. A caller in another harness never loads it.
+Load this skill after `architect-editor-engine` is resident, when your known harness is Claude Code — the common architect (`src/skills/agent-architect`) and the hand (`src/skills/agent-hand`) are its callers, and the engine's § "Resolving installed resources" is the rule that loads it. This is an engine; its callers depend on its exact behavior, and the reverse graph resolves via `` grep -l "architect-runtime-claude" src/skills/*/SKILL.md src/commands/*.md ``. A caller in another harness never loads it.
 
 ## Own identity
 
-You read your own session id and session name; the read is the head's own, and a hand's id never substitutes for it.
+You read your own session id and session name; the read is your own, and a head's id never substitutes for its hand's, nor a hand's for its head's.
 
 **Session id.** Two commands. The first prints a fresh random nonce and returns — its output reaches the transcript only when the command returns. The next searches the project's transcripts — the `.jsonl` files directly under `~/.claude/projects/<project-key>/`, `<project-key>` being the working directory's path with every character that is not a letter or a digit replaced by a hyphen — for the printed nonce. Exactly one file matches, and its name without `.jsonl` is the session id. Any other count is no unique result.
 
 **Session name.** The first line `ListAgents` returns opens `This session is <name> [<ref>] —`. Keep the bare name: the token after `This session is`, up to any bracketed ref that follows it. `SendMessage` takes the bare name as the address, and a ref that was not just read from a listing does not resolve.
 
-When `ListAgents` or the shell is not available, that is an unavailable operation, not a missing result: report which one, as the common rule in `agent-architect` has it.
+When `ListAgents` or the shell is not available, that is an unavailable operation, not a missing result: report which one, distinct from a read that ran and found nothing.
 
 ## Locator
 
-Publish only your own folder's `address.json` under `architect-editor-engine`'s “Locator selection and transition” contract. The id decides the write. With no uniquely observed id, report the identity observation and preserve the known locator, or leave it unwritten for a new head. With a known id, build a fresh object from your native observations: `{"session-id": <observed id>, "runtime": "claude"}`, adding `"session-name": <current bare name>` when available. If the name cannot be read — `ListAgents` is unavailable, or its first line cannot be parsed — report the missing name and omit it. Current name and mode are independent observations: a missing name does not suppress a recognized mode, and a missing mode does not suppress the name or publication. Do not merge old locator fields or retain an old name: own recovery keeps matching the id while peer delivery diagnoses the missing destination.
+Publish only your own folder's `address.json` under `architect-editor-engine`'s “Locator selection and transition” contract. The id decides the write. With no uniquely observed id, report the identity observation and preserve the known locator, or leave it unwritten where there is none yet. With a known id, build a fresh object from your native observations: `{"session-id": <observed id>, "runtime": "claude"}`, adding `"session-name": <current bare name>` when available. If the name cannot be read — `ListAgents` is unavailable, or its first line cannot be parsed — report the missing name and omit it. Current name and mode are independent observations: a missing name does not suppress a recognized mode, and a missing mode does not suppress the name or publication. Do not merge old locator fields or retain an old name: own recovery keeps matching the id while peer delivery diagnoses the missing destination.
 
 Only at startup and rehydration, read mode from your own transcript already uniquely identified in “Own identity”. Select the latest entry in transcript order whose `type` is `"user"` and whose top-level `permissionMode` key is present, then validate that selected value. Entries without the key do not participate; key presence does not depend on the value's truthiness or validity. Recognize it by the exact-string rule and canonical values in “How a head of this runtime is reached”; add `"permission-mode": <observed mode>` to the fresh object only when recognized. If no qualifying observation-bearing user entry exists, report an absent observation and omit the key. If the transcript cannot be read or parsed reliably, report an unreadable observation and omit the key. Report a selected null, empty, non-string or unsupported value and omit the key as well. Never replace an invalid selected observation with an older valid one or copy a mode from the old locator. Display labels, `ListAgents` output, sender configuration and another head's records do not supply this observation. Add no per-send observation, polling or mid-session refresh; freshness after a mid-session mode switch remains unverified.
 
@@ -35,17 +35,7 @@ Serialize the complete fresh object with a JSON serializer, such as Python's `js
 
 ## Loading skills and resources
 
-The native `Skill` tool loads a skill by name; an agent definition is raised through `Agent`. A skill the native manifest does not list, or that the `Skill` tool refuses, falls back as `architect-editor-engine` § "Resolving installed resources" states, including its exception for `disable-model-invocation` — never from an assumed `~/.claude` path. The question facility for a genuinely marginal fork is `AskUserQuestion`.
-
-## The persistent hand
-
-**First creation.** Raise the hand with `Agent`, with `subagent_type` set to the hand's definition name, the file stem, without `.md`, of the canonical definition path `agents/<name>.md` the common caller gives, and the first channel-message as the prompt, its format token literally opening it. After the channel-message, as spawn metadata outside the payload, come the buffer's path and that hand's canonical definition path — both supplied by the common caller, both pointers only. Record the returned handle in the buffer. Where the running build exposes `Agent`'s `name:` parameter, pass it too, as an addressing convenience layered on the recorded handle, never the carrier and never a required step: the parameter is absent from some builds and nothing contracts the name's behavior beyond the run.
-
-**Every later round** goes to the same handle via `SendMessage`.
-
-**Liveness.** The next `SendMessage` is itself the probe, and its outcome is the signal. `ListAgents` is never that signal: its subagent rows come from the live task registry of what is actively running right now, a completed round drops out of it on the order of a minute, and a compact never touches the hand at all — it only erases the address from your own context — so absence from that listing is never evidence of death. Recover no handle from a listing, for the same reason.
-
-A failed send is a dead hand. The replacement is a fresh `Agent` creation as above; when and why to replace stays with the common caller.
+The native `Skill` tool loads a skill by name. A skill the native manifest does not list, or that the `Skill` tool refuses, falls back as `architect-editor-engine` § "Resolving installed resources" states, including its exception for `disable-model-invocation` — never from an assumed `~/.claude` path. The question facility for a genuinely marginal fork is `AskUserQuestion`.
 
 ## How a head of this runtime is reached
 

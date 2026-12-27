@@ -14,7 +14,7 @@ allowed-tools: Read Grep Glob Bash
 
 # Architect Role — Razor
 
-`agent-architect` (`src/skills/agent-architect`) is the caller of this skill; its caller depends on its exact behavior, and the reverse graph resolves via `` grep -l "architect-role-razor" src/skills/*/SKILL.md src/commands/*.md src/agents/*.md ``.
+`agent-architect` (`src/skills/agent-architect`) is the caller of this skill; its caller depends on its exact behavior, and the reverse graph resolves via `` grep -l "architect-role-razor" src/skills/*/SKILL.md src/commands/*.md ``.
 
 ## The question
 
