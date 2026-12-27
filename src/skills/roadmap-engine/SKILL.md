@@ -61,6 +61,7 @@ Governing spec: `<path>` § "<Heading>".
 ```
 
 `---PR---` stands under a group's last phase, its description on the lines directly beneath it; the bare `---RELEASE---` stands under the last `---PR---` a release collects; `---WON'T FIX---` is the file's last marker, below every other.
+`---PR---` marks the end of a group of phases, and when the seam reaches it, the group is complete and its code goes to review.
 
 **The head of the file:** a named roadmap's first line is `> Owner: <…>`, which names its one writer, with `> Highest pruned phase: N` directly under it; a roadmap with no owner line opens with `> Highest pruned phase: N`.
 

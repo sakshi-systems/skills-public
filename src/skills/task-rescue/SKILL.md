@@ -46,6 +46,8 @@ The rescue answers these five questions by reading, and none of them routes to a
 4. Should the task exist as written, and is the system ready for it?
 5. Do open tasks below carry the same gap?
 
+A case nobody has met is not built for.
+
 ---
 
 ## How deep the repair goes

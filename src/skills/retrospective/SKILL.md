@@ -6,7 +6,7 @@ description: >-
   memory: closed work is read as a whole, from above one step and from the
   record, before it is cleaned away. It prescribes no conclusion. Use when a
   team looks back over closed work ("retrospective", "ретро", "ретроспектива").
-argument-hint: "[the stretch to look back on]"
+argument-hint: "[none — all closed work is read]"
 allowed-tools: Read Grep Glob Bash(git *)
 disable-model-invocation: false
 ---

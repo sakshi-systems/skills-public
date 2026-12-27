@@ -6,6 +6,26 @@ Every step under "What to do on upgrade" is a list line that begins with one of 
 - `**machine**`: once on each machine, in the install or in a session already open there;
 - `**project**`: in each project, in its `.ai-factory` or in how its people call the skills.
 
+## v0.18.0 — 2026-12-27
+
+A head's buffer becomes small, and what no longer fits has a place to go. Heavy work goes through the head's hand, so that you can talk with the head while it runs. And when a team's readers are called to a step is no longer written in the skills: the scenario that runs the step says it.
+
+**What to do on upgrade**
+
+- **machine** — If you use our global `CLAUDE.md`, know that your agents no longer run tests at all, not even once before a pull request: that is left to your CI. If a project has no CI, or you want the tests run there, say so in the `CLAUDE.md` of that project. A session that is already open keeps the old rule until you start it again.
+- **machine** — The global `CLAUDE.md` no longer forbids comments in code that name a phase, a task or a file of `.ai-factory`. The orchestrator's implementer keeps that rule by its own prompt. If your agents write code without the orchestrator and you want the rule, put it into your project's `CLAUDE.md`.
+- **project** — If you wrote something of your own into one of the entries of a head's buffer that begin with "Standing entry", move it out before the head starts next. At its start a head now removes every such entry that our template no longer has. This time that is "what a spec holds", "the hand's window" and "the pair reads a judgment target". The old heading `## Current thread` goes as well, after the head has moved what is still owed under it to `## Ledger`. Nothing else of the buffer is removed.
+
+**What changed**
+
+- **A buffer holds what nothing else would remind a head of.** A decision of yours stands in it as its rule, with a pointer to where your words are recorded; where a project records none, your words stay in the buffer. The template a new buffer is made from is shorter, and two of its headings are gone.
+- **What a buffer has too much of goes into a snapshot.** The head presses it out of the buffer, says so in the snapshot's first line, and then cuts the buffer. It is numbered like any other snapshot, and a start still reads the latest one and the buffer.
+- **Heavy work goes through the hand,** and a builder's draft is written through it too. A head whose buffer names a hand goes on with it after a compaction, and no longer says that it works alone.
+- **The skills no longer say that the other heads are called before a step is written.** Who is called to which step stays as it was, and so does it that each reads from its own height.
+- **`task-rescue` has one more sentence:** a case nobody has met is not built for. A rescue used to answer such a case with a mechanism, and the next review found something wrong with the mechanism.
+- **At a retrospective the builder reads the other heads' snapshots and removes none.** The orchestrator's scenario removes them.
+- **`---PR---` in a roadmap has a meaning in the format:** it ends a group of phases, and when the work reaches it, the group is complete and its code goes to review.
+
 ## v0.17.0 — 2026-12-26
 
 A team can now look back over its closed work before it is cleaned away. The skill `retrospective` says how to look, and a new role, the refactorer, looks at what the code has become. The scenario `retrospective` of [the orchestrator](https://github.com/sakshi-systems/orchestrator-public) v1.3.0 calls both by their names.

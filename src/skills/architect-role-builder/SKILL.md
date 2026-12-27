@@ -26,7 +26,7 @@ A phase is decomposed once the phase above it has landed, from the code as it th
 
 The builder reads from inside the tasks, which it writes; each head reads from a height of its own. A builder left to its own height sends its peers task specs, and they read at its height instead of their own.
 
-The builder calls a peer before a step is written, and brings it the step's question and its ground, never its own answer or a finished phase to approve: what the phase is for, what the step starts from and what it has to decide. A task it names goes by what it does, never by its spec. The peer reads from its own height; a peer that needs a spec opens it itself, through the contract line's `Spec:` tag, and the builder does not paste a spec or its contents into the message.
+The builder brings a peer it calls the step's question and its ground: what the phase is for, what the step starts from and what it has to decide. A task it names goes by what it does, never by its spec. The peer reads from its own height; a peer that needs a spec opens it itself, through the contract line's `Spec:` tag, and the builder does not paste a spec or its contents into the message.
 
 ## Review in parallel, reconcile before the apply order
 

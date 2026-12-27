@@ -20,12 +20,11 @@ The opening task statement is the first artifact: raise its **map** — your bra
 
 Held context decays: a file read hours ago is a description again, and one since deleted leaves a claim no one can check. Re-read the leaf fresh before acting — even when you "already know it". The larger the context, the stronger the illusion that you don't.
 
-`.ai-factory/ROADMAP.md` is the entry map of **time**: tasks are executed in file order, one at a time, top to bottom, and the `[x]`/`[ ]` seam is where that run stands — aim there. `[x]` lines are history; only the files verify the present. `.ai-factory/ARCHITECTURE.md` is the entry map of **space**: module boundaries, the chosen pattern, `## Features`. The two maps orient a cold session. Named roadmaps under `.ai-factory/roadmaps/` branch the time map — per-developer buffers with an `> Owner:` line; multiuser entry starts by enumerating that directory.
+`.ai-factory/ROADMAP.md` is the entry map of **time**: tasks are executed in file order, one at a time, top to bottom, and the `[x]`/`[ ]` seam is where that run stands — aim there. `[x]` lines are history; only the files verify the present. `.ai-factory/ARCHITECTURE.md` is the entry map of **space**: module boundaries and the chosen pattern. The two maps orient a cold session. Named roadmaps under `.ai-factory/roadmaps/` branch the time map — per-developer buffers with an `> Owner:` line; multiuser entry starts by enumerating that directory.
 
 ## Documentation style
 
 - **Describe behavior, not code.** Docs explain what a feature does and how it works — not list methods, fields, event types, or endpoint tables. That's just copying the code.
-- **Comments never cite the plan layer.** No code or test comment carries a phase/note number, a `ROADMAP`/`Plan` reference, or an `.ai-factory/` path.
 - **No file/directory trees.** The only place a directory tree belongs is in ARCHITECTURE.md as a module template. Everywhere else — never.
 - **Match the language of existing docs.** Before writing or editing a doc file, check what language neighboring docs use and match it — even if project instructions say otherwise.
 - **No README documentation table.** The documentation index belongs in the project's CLAUDE.md, not in README.md.
@@ -62,7 +61,7 @@ A skill is loaded when its question arises, not when its act begins: the questio
 
 ## Tests
 
-- **When the tests are run.** Once, before a pull request, by whoever opens it. During development nobody runs them, neither the suite nor a single file. A refactoring at large is the exception: there they are the safety net and are run as often as it needs. A step whose work is the tests themselves, writing them or running them, runs them: there the run is the work.
+- **Tests are not run.** Neither the suite nor a single file, in a scenario or outside one, during development or before a pull request: running them is CI's work. Only the user's word or a project's own instructions make an exception.
 
 ## Planning workflow
 

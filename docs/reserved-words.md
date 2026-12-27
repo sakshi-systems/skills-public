@@ -33,10 +33,10 @@ Home — `roadmap-engine` format.
 Home — global CLAUDE.md § "Grounding claims", [context-tree](philosophy/context-tree.md).
 
 - **ROADMAP** — `.ai-factory/ROADMAP.md`, the project's time axis.
-- **ARCHITECTURE** — `.ai-factory/ARCHITECTURE.md`: module boundaries, the chosen pattern, compacted history.
+- **ARCHITECTURE** — `.ai-factory/ARCHITECTURE.md`: module boundaries and the chosen pattern.
 - **seam** — the `[x]`/`[ ]` boundary; where the project lives now; the entry aim.
 - **stratum** — an `[x]` line is a layer of history describing the moment of its own planning; a later line on the same surface supersedes an earlier one.
-- **Features** — the `## Features` section in ARCHITECTURE.md: compacted history anchored to commit hashes. Home — `roadmap-prune`, `aif-architecture`.
+- **Features** — `.ai-factory/FEATURES.md`: compacted history anchored to commit hashes. Home — `roadmap-prune`.
 
 ## Grounding
 
