@@ -18,7 +18,7 @@ In the user's words:
 
 «постепенно переедем везде , это не сейчас. В какой то момент сделаем, это не критично.»
 
-The link is the one accepted form of the memory and `.sakshi` its name; when the move happens is not decided.
+The link is the one accepted form of the memory; when the move happens is not decided.
 
 ## Memory moves forward, and code returns
 
@@ -46,8 +46,8 @@ The whole memory folder is always a symlink into a repository of its own, one fo
 
 ## The name
 
-The folder is named `.sakshi`; `.ai-factory` is the name it carries today. The change of name belongs to the move of the memory.
+The folder keeps its name, `.ai-factory`: «аифактори удобно стоит наверху всегда» (2027-01-01).
 
 ## The move
 
-The engine knows only the new name, with no period in which it reads both. The projects are few, and each is prepared by hand for the new engine. Projects outside the family move gradually, at some point, and it is not critical.
+The projects are few, and each is moved by hand. Projects outside the family move gradually, at some point, and it is not critical.

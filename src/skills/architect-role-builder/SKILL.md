@@ -11,7 +11,7 @@ description: >-
 argument-hint: "[none — loaded by agent-architect]"
 user-invocable: false
 disable-model-invocation: false
-allowed-tools: Read Grep Glob Bash Agent SendMessage ListAgents Skill
+allowed-tools: Read Grep Glob Bash Agent Skill
 loads: committing
 ---
 

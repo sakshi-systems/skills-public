@@ -4,7 +4,7 @@ Project knowledge has two layers, not one. One is walked — the context tree ([
 
 ## A skill-description reads as knowledge, not an index
 
-The stated purpose of `description` is routing: what a skill does and when to call it. But it sits in the system prompt, and the system prompt is something the agent executes, not something it consults on demand: the vocabulary and intent a skill-description carries enter behavior before the body is loaded. The proof is a flow that starts with no explicit call: "make a task in the roadmap" — and the agent already knows the file (`.ai-factory/ROADMAP.md`), the format (two-tier: contract-line plus task-spec) and the `[x]`/`[ ]` axis before it loads `roadmap-decompose`, and that knowing is what tells it the skill's time has come.
+The stated purpose of `description` is routing: what a skill does and when to call it. But it sits in the system prompt, and the system prompt is something the agent executes, not something it consults on demand: the vocabulary and intent a skill-description carries enter behavior before the body is loaded. The proof is a flow that starts with no explicit call: "make a task in the roadmap" — and the agent already knows the file (`.ai-factory/roadmaps/<slug>.md`), the format (two-tier: contract-line plus task-spec) and the `[x]`/`[ ]` axis before it loads `roadmap-decompose`, and that knowing is what tells it the skill's time has come.
 
 ## Coherent reading of all skill-descriptions
 

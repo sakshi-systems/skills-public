@@ -4,11 +4,11 @@ The orchestrator and its agents reach an architect directly, the way architects 
 
 ## What is already true
 
-Every chat on the machine is a Claude Code session. `ListAgents` lists the live ones by name, and `SendMessage` reaches one directly. Architects already talk this way, with no roles; how they reach each other, and the team they form, are laid out in [paired-loop](paired-loop.md), and this document holds only the orchestrator side.
+Architects already write to each other [by one command of Sakshi's](architect-runtimes.md#reaching-a-known-local-head); how they work together, and the team they form, are laid out in [paired-loop](paired-loop.md), and this document holds only the orchestrator side.
 
 ## The observation
 
-The orchestrator's agents are sessions too, and they could ask an architect. A task, or the phase it belongs to, names a contact architect by its owner's slug and folder number ([paired-loop](paired-loop.md)), and an agent that needs one finds that architect's live session through the folder’s [public locator](architect-runtimes.md#identity-locator-and-recovery), exactly as a peer architect does. Until now nobody imagined that the orchestrator run could be talked to at all.
+The orchestrator's agents are sessions too, and they could ask an architect. A task, or the phase it belongs to, names a contact architect by its owner's slug and folder number ([paired-loop](paired-loop.md)), and an agent that needs one [reaches it by its folder](architect-runtimes.md#reaching-a-known-local-head), exactly as a peer architect does. Until now nobody imagined that the orchestrator run could be talked to at all.
 
 ## What stands in the way today
 
@@ -30,7 +30,7 @@ A task that lifts a gate another repository waits on carries, as one of its own 
 
 - **Only the reviewer sends, and only on the round it passes the task**, just before its pass signal. The implementer cannot know whether its work passes, and a handoff is given only when the task is ready, which is when the reviewer is ready to stamp it. A round that does not pass sends nothing.
 - **A short message rides the last implementation task, the one that lifts the gate.** A task of its own just to send it would run the whole orchestrator run only so that one agent could speak to another. Where much has to be passed, a task at the phase's end writes a handoff file instead; the user chooses which.
-- **The address is an owner's slug and a folder number.** The native destination is read from that folder’s [public locator](architect-runtimes.md#identity-locator-and-recovery) at send time and is never written into the spec.
+- **The address is an owner's slug and a folder number.** The folder is all [the letter needs](architect-runtimes.md#reaching-a-known-local-head), and no session's name or id is written into the spec.
 - **One way.** The message says that no reply is expected, and it asks nothing.
 - **A failed send never blocks.** The review records the tool's result verbatim and the task still passes; "queued" is what the tool confirms, not delivery.
 
@@ -57,7 +57,7 @@ Whether the same orchestrator agents could be kept per repository, compacted lik
 
 ## Invariants
 
-1. **An architect is reached through its folder.** The native destination in the [public locator](architect-runtimes.md#identity-locator-and-recovery) is read at the moment of sending and never stored anywhere else.
+1. **An architect is reached through its folder.** [The letter goes to the folder](architect-runtimes.md#reaching-a-known-local-head), and no session's name or id is stored anywhere.
 2. **An orchestrator agent sends and does not wait.** A handoff asks nothing; a question lives in the agent's own artifact, and the stop notice, which the orchestrator sends, only points there.
 3. **A decision does not travel through the channel.** What an architect decides for a task goes through the user into the spec.
 4. **Autonomy grows only after something removes work as readily as the chain adds it.**

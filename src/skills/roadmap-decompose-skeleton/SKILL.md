@@ -52,7 +52,7 @@ The contract-task has a price. It is a skeleton and a red suite written against 
 
 ### Step 4: Render
 
-All outputs — skeleton, TDD, and contract tasks alike — render into the **same source roadmap** the source tasks live in, **never** `ROADMAP_TESTS.md` — even the TDD tasks, since they belong to the impl chain (skeleton → TDD → impl), not the test roadmap. Produce the two-tier artifact (contract line + task spec) for each resulting task per `roadmap-engine`'s format.
+All outputs — skeleton, TDD, and contract tasks alike — render into the **same source roadmap** the source tasks live in — even the TDD tasks, since they belong to the impl chain (skeleton → TDD → impl). Produce the two-tier artifact (contract line + task spec) for each resulting task per `roadmap-engine`'s format.
 
 **Disposition of the original task:** the original open task already carries a contract line and a `Spec:`-tagged task spec — it becomes the **impl** task. Keep its existing line and task spec **in place** (update the task spec's content to reflect that skeleton/tests are now separate tasks); do not render a second contract line or a new task spec for it. **Insert** the new skeleton/TDD/contract tasks immediately **before** it in the source roadmap. This follows `roadmap-engine`'s rule that a task has one spec, rewritten in place, and avoids duplicating the impl entry or orphaning its task spec.
 

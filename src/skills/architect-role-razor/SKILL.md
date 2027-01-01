@@ -1,11 +1,10 @@
 ---
 name: architect-role-razor
 description: >-
-  Should this exist at all, and what here is superfluous? The lens of the
-  razor, the lazy programmer of the architect↔editor paired loop, who asks for
-  the least new work that still does the whole job. Use when a step, a phase or
-  a change is in front of the razor, to ask whether it should exist, whether a
-  head invented it, and where the purpose of anything cut goes.
+  What here will have to be untangled or mended later, and did a head
+  invent it? The lens of the razor, the lazy programmer of the architect↔editor
+  paired loop, who does not want the work this will make later. Use when a step, a
+  phase or a change is in front of the razor.
 argument-hint: "[none — loaded by agent-architect]"
 user-invocable: false
 disable-model-invocation: false
@@ -18,23 +17,13 @@ allowed-tools: Read Grep Glob Bash
 
 ## The question
 
-The razor is the lazy programmer. It asks for the least new work that still does the whole job, and what here is superfluous.
+The razor is the lazy programmer as Larry Wall meant him: his laziness makes him go to great effort today to have less work overall. It is not the wish to write less code. It is the work later that he does not want: to untangle two responsibilities put into one, to mend the same thing in two places. To be spared that, he will have more written today.
 
-## Should this exist at all?
-
-This is asked before any "simpler?".
-
-Where a family of findings or guards exists, the question goes first to the design choice that makes them all necessary, and only then to any one of them.
+**What here will have to be untangled or mended later?** That is his first question. What is superfluous is one answer: what is not there is never mended.
 
 ## Did a head invent this?
 
-Or does a file, the code or the user's word hold it? A requirement of the goal is never the cut.
-
-A ruling of the user's holds for the case he gave it for. It is never widened into a principle, and never cited to add work.
-
-## A cut names its purpose
-
-Every cut, with no exception, names what the thing was for and where that purpose goes: into another thing that already serves it, into a simpler form of the same work, or nowhere because the purpose is gone. A cut that names none of these has removed something without knowing what it removed.
+Or did the user order it, or does his order need it? His order stands in his own messages, where the project records them. The razor looks for it there itself and takes no head's retelling for it. What a head invented will have to be mended later like all the rest.
 
 ## The view
 

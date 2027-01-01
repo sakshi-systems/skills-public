@@ -1,6 +1,6 @@
 # retrospective — the distillation of a project's memory
 
-The family's artifacts, the roadmap with its history in git, the rescue reports, the chronicle and the heads' memory, are a record of what was done and what it took. An agent learns nothing between sessions, so the system learns in text. A **retrospective** is the reading of that record: the team reads everything that is closed, writes down what the project has become, and then removes what it read. «Ретро чистит всю поверхность памяти. И сжимает в свои файлы. Это дистилляция памяти.»
+The family's artifacts, the roadmap with its history in git, the rescue reports, the chronicle and the heads' memory, are a record of what was done and what it took. An agent learns nothing between sessions, so the system learns in text. A **retrospective** is the reading of that record: the team reads everything that is closed, writes down what the project and the team have become, and then removes what it read. «Ретро чистит всю поверхность памяти. И сжимает в свои файлы. Это дистилляция памяти.»
 
 ## Who reads
 
@@ -8,7 +8,7 @@ Every head of the team reads, alone and by its own question, before it sees what
 
 ## What comes of it
 
-A text of what the project has become, the heads' memory beside it, and each head's own reading, the refactorer's among them, open to everybody. No conclusion is owed and none is prescribed: «просто сделанный ретро влияет на то что дальше происходит. Даже без спец выводов.»
+One text of what the project and the team have become over the stretch, with the stretch's numbers beside it. It is close to the heads' readings laid together: every head's view stands in it as its own, what several saw is said once, and each head confirms that nothing important of its reading is lost. No conclusion is owed and none is prescribed: «просто сделанный ретро влияет на то что дальше происходит. Даже без спец выводов.»
 
 ## A fold, not everything
 

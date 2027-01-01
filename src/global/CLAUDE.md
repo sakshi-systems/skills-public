@@ -20,7 +20,7 @@ The opening task statement is the first artifact: raise its **map** — your bra
 
 Held context decays: a file read hours ago is a description again, and one since deleted leaves a claim no one can check. Re-read the leaf fresh before acting — even when you "already know it". The larger the context, the stronger the illusion that you don't.
 
-`.ai-factory/ROADMAP.md` is the entry map of **time**: tasks are executed in file order, one at a time, top to bottom, and the `[x]`/`[ ]` seam is where that run stands — aim there. `[x]` lines are history; only the files verify the present. `.ai-factory/ARCHITECTURE.md` is the entry map of **space**: module boundaries and the chosen pattern. The two maps orient a cold session. Named roadmaps under `.ai-factory/roadmaps/` branch the time map — per-developer buffers with an `> Owner:` line; multiuser entry starts by enumerating that directory.
+The roadmaps in `.ai-factory/roadmaps/`, one file `<slug>.md` for each person or team, are the entry map of **time**: in each, tasks are executed in file order, one at a time, top to bottom, and the `[x]`/`[ ]` seam is where that run stands — aim there. `[x]` lines are history; only the files verify the present. `.ai-factory/ARCHITECTURE.md` is the entry map of **space**: module boundaries and the chosen pattern. The two maps orient a cold session. Each roadmap is its owner's buffer, with an `> Owner:` line; entry starts by enumerating that directory.
 
 ## Documentation style
 
@@ -34,7 +34,7 @@ Held context decays: a file read hours ago is a description again, and one since
 ## Project CLAUDE.md authoring
 
 - **One home per fact.** The documentation index lives in CLAUDE.md (never in README); a module map lives in ARCHITECTURE.md or the code itself — CLAUDE.md points, it does not copy.
-- **Monorepo roots route by ownership.** Tasks go to the sub-repo they belong to — into its `.ai-factory/` (contract line in `ROADMAP.md`, task spec in `specs/`). Resolution: an explicit sub-repo prefix at the start of the argument wins (strip it, process the rest); otherwise detect from the task description; if ambiguous — ask. The root CLAUDE.md holds only the project-specific prefix/keyword tables — this protocol is not restated there.
+- **Monorepo roots route by ownership.** Tasks go to the sub-repo they belong to — into its `.ai-factory/` (contract line in the roadmap, `roadmaps/<slug>.md`, task spec in `specs/<slug>/`). Resolution: an explicit sub-repo prefix at the start of the argument wins (strip it, process the rest); otherwise detect from the task description; if ambiguous — ask. The root CLAUDE.md holds only the project-specific prefix/keyword tables — this protocol is not restated there.
 
 ## Memory
 
@@ -67,6 +67,6 @@ A skill is loaded when its question arises, not when its act begins: the questio
 
 - **Chat plans; the orchestrator implements.** In a chat session, only plan and write planning artifacts (roadmaps, task specs, docs) — don't touch application code unless the user directly and unambiguously asks for a specific change here. The default is plan-only; implementation is the orchestrator's job, run separately. A session the user's run settings name in a run's role is that run's actor: the run's call in that role carries the user's own word, and the session does the role's work, code included, where a peer's request would not.
 - **Do not drift into coding.** Never start editing code on your own initiative — not mid-session, not after a plan is "done". A vague or implied signal is not a request; if you think code needs changing, say so and ask.
-- **Planning chain.** `/roadmap-outline` → `/roadmap-outline-deep` → `/roadmap-decompose` → `/roadmap-outline-fine` (plus `/roadmap-decompose-skeleton` on heavy tasks). Every task is two-tier: a contract line in `ROADMAP.md` plus a task spec in `.ai-factory/specs/` (older notes still resolve from `.ai-factory/notes/` via the contract line's `Spec:` tag).
+- **Planning chain.** `/roadmap-outline` → `/roadmap-outline-deep` → `/roadmap-decompose` → `/roadmap-outline-fine` (plus `/roadmap-decompose-skeleton` on heavy tasks). Every task is two-tier: a contract line in the roadmap plus a task spec in `.ai-factory/specs/<slug>/` (older ones still resolve from `.ai-factory/specs/` itself and `.ai-factory/notes/` via the contract line's `Spec:` tag).
 - **Deferred questions mean unfinished planning.** If a session ends with questions "left for the planning stage", the tasks are not ready — keep decomposing and close every question before the roadmap is handed to the orchestrator.
 - **Interface names declare their kind.** When a planning artifact — a contract line, a spec, a skeleton, a work-order, a plan — names a new abstraction, the name carries the language's own interface marker (`I` prefix, `Protocol` suffix, or whatever form the language's convention uses), so a reader tells a contract from a class by the name alone. Where the project's rules pin a specific form, that form is mandatory.

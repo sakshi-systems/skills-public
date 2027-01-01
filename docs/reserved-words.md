@@ -24,7 +24,7 @@ Home — `roadmap-engine` format.
 
 Home — global CLAUDE.md § "Grounding claims", [context-tree](philosophy/context-tree.md).
 
-- **ROADMAP** — `.ai-factory/ROADMAP.md`, the project's time axis.
+- **roadmap** — `.ai-factory/roadmaps/<slug>.md`, one person's or one team's; together they are the project's time axis.
 - **ARCHITECTURE** — `.ai-factory/ARCHITECTURE.md`: module boundaries and the chosen pattern.
 - **seam** — the `[x]`/`[ ]` boundary; where the project lives now; the entry aim.
 - **stratum** — an `[x]` line is a layer of history describing the moment of its own planning; a later line on the same surface supersedes an earlier one.
@@ -101,7 +101,7 @@ Home — [paired-loop](paired-loop.md#the-builders-pipeline), [skill-cycle](saks
 
 Home — [multiuser-roadmaps](philosophy/multiuser-roadmaps.md), `roadmap-engine` format.
 
-- **named roadmap** — `.ai-factory/roadmaps/<user-slug>.md`, one developer's buffer.
+- **named roadmap** — `.ai-factory/roadmaps/<slug>.md`, one person's or one team's buffer.
 - **owner line** — `> Owner: <email>`, the first line; the single writer.
 - **slug** — the local-part of `git config user.email`.
 - **grove** — a family of repositories under one coordinating root. Home — [context-grove](philosophy/context-grove.md).
@@ -124,4 +124,4 @@ Home — the family root's `CLAUDE.md`, its `seeds/` entry.
 
 Home — [retrospective](philosophy/retrospective.md).
 
-- **retrospective** — the distillation of a project's memory: the team reads what is closed, writes what the project has become, and cleans away what it read.
+- **retrospective** — the distillation of a project's memory: the team reads what is closed, writes what the project and the team have become, and cleans away what it read.

@@ -25,7 +25,7 @@ The same three roles repeat recursively at every zoom level.
 
 ## Before you start — load project context
 
-Whichever of `.ai-factory/ARCHITECTURE.md` / `.ai-factory/ROADMAP.md` exists is already raised as one of the project's entry maps per global § "Grounding claims" — re-read it fresh here for detangle's own angle: is the element you're looking at part of an in-progress or planned task? That changes the impact analysis in Step 4.
+Whichever of `.ai-factory/ARCHITECTURE.md` / the roadmaps in `.ai-factory/roadmaps/` exists is already raised as one of the project's entry maps per global § "Grounding claims" — re-read it fresh here for detangle's own angle: is the element you're looking at part of an in-progress or planned task? That changes the impact analysis in Step 4.
 
 ---
 

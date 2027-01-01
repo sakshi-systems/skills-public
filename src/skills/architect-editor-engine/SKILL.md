@@ -15,30 +15,36 @@ Load this skill at start — the architect and the hand each per the instruction
 
 ## The two channel-message formats
 
-Every channel-message the architect sends opens literally with its format token — `REPORT-ONLY` or `APPLY-EDIT` — held byte-exact, like `PLAN_REVIEW_PASS`, never paraphrased.
+Every letter a head sends to its own hand opens literally with its format token — `REPORT-ONLY` or `APPLY-EDIT` — held byte-exact, like `PLAN_REVIEW_PASS`, never paraphrased.
 
 - **`REPORT-ONLY`** — an analysis/report request: the receiver reads or runs the target, reasons independently, reports by fact, writes no files.
 - **`APPLY-EDIT`** — a pinned apply work-order: the receiver makes exactly the edits specified, self-verifies, and does not commit.
 
 ## The mode rule
 
-A receiver keys its mode strictly off the token that opens the message — never off content, never off a referenced skill's own default. Ambiguity resolves to `REPORT-ONLY`. The tokens and this rule are for the head's letters to its hand. The full authoring and execution mechanics of each format stay with the callers; this engine holds the two formats, the rule for telling them apart, and the buffer's definition below — when-to-use policy stays with the caller.
+A receiver keys its mode strictly off the token that opens the head's letter — never off content, never off a referenced skill's own default. Ambiguity resolves to `REPORT-ONLY`. The tokens and this rule are for the head's letters to its hand. The full authoring and execution mechanics of each format stay with the callers; this engine holds the two formats, the rule for telling them apart, and the buffer's definition below — when-to-use policy stays with the caller.
 
-## Letters between a head and its hand
+## Letters
 
-The head and its hand are two sessions and write to each other as heads do, each finding the other by the `address.json` in the other's folder, read fresh, its fields as § "The architect's buffer" defines them under "Locator fields": the head in the hand's folder, the hand in the folder above its own. A letter is delivered by the section `How a head of this runtime is reached` of the recipient's runtime skill, which may be another than the sender's own; the sender reads that section alone, from `../architect-runtime-<runtime>/SKILL.md` against this file's resolved directory, from its heading to the next `## ` heading or the end.
+Every letter, from a head to another head or between a head and its hand, goes by Sakshi's command:
 
-Every letter names its writer by repository, owner and folder, its return address, which identifies the folder the writer actually holds. A letter of the head's opens literally with its format token, before the return address, also where it only carries the path of a long letter: otherwise an `APPLY-EDIT` is taken for a `REPORT-ONLY`. A letter too long for one argument is stored outside any repository until the receiver reads it, and the delivered message carries its path. That file is part of the letter and serves only to carry it: its sender writes it, an explorer for its long report too, in a `REPORT-ONLY` round as in any other. The hand answers by a letter to its head's address. An enqueue is not a read.
+```sh
+sakshi tell <folder> - <<'LETTER'
+<text>
+LETTER
+```
+
+The quotes around `LETTER` keep the shell out of the text: without them it runs what stands in backticks.
+
+For a new letter to a peer, find its line in `sakshi team <repository>`: the command stands at the end. A head that another Sakshi holds may have a line there too, and is not reached so. A hand has no line: it is its head's folder with `/editor`, and a hand's head is the folder above its own. An answer goes by the command beneath the letter it answers.
+
+Sakshi names the writer in a line above the letter, so you sign nothing. He wakes a reader that sleeps, and gives the letter after the turn the reader is in. The command's end says that Sakshi has the letter, not that it was read. A letter that cannot be sent is reported to whoever waits for it, and no other way is tried.
+
+The command takes up to 32 KB. A longer text goes as a file outside every repository, kept until it is read, its path in the letter; a hand writes that file in a `REPORT-ONLY` round too. A head's letter to its hand that only carries a path opens with its token all the same.
 
 ## The architect's buffer
 
-The pair shares one working memory, and it lives in the architect's own folder, `.ai-factory/architects/<user-slug>/<NN>/`, inside its user's own folder: `<user-slug>` is the user's slug, the one the session holds in the line `The user's slug: <user-slug>` or otherwise takes from running `roadmap-engine`'s `scripts/user-slug.sh`, and the folder's number, counted within that user's folder, is the head's identity there. The folder holds `buffer.md`, the buffer itself; `address.json`, the head's current locator; the head's own snapshots, each a `<NN>-<slug>.md` file with a lowercase-hyphenated slug, numbered inside the folder, the highest number being the latest; and `editor/`, the hand's folder, holding its own `address.json` and its own snapshots, named and numbered the same way and on their own.
-
-**Locator fields.** `address.json` is one JSON object, parsed by field name: `session-id` and `runtime` are required nonempty strings, and the supported runtimes are `claude` and `codex`. Claude's `session-name`, when supplied, is a nonempty string containing the current bare native name. The id is that of the session the head or the hand runs in, which holds across a compact and a reopened chat; the name is the one by which a peer reaches a Claude session, which changes when the chat is reopened. Delivery to Claude requires that name and diagnoses its absence. The selected runtime skill owns the exact native read and refresh; this engine owns the meaning.
-
-Claude's optional `permission-mode` is the latest observed native permission mode supplied by the selected runtime. Its absence leaves the one-shot courier's configured default in effect; a present malformed or unsupported value is a locator fault. Recognition and consumption live in [architect-runtime-claude](../architect-runtime-claude/SKILL.md), under “How a head of this runtime is reached”.
-
-**Locator publication.** Only the owner publishes newly observed fields, as one atomic JSON replacement. A failed preparation or replacement preserves the published locator. Failed native identity observation preserves a known locator and leaves unavailable identity unwritten at founding. A known Claude id with an unavailable current name is published with its runtime and without retaining an old name. The selected runtime's “Locator” section supplies the native publication procedure.
+The pair shares one working memory, and it lives in the architect's own folder, `.ai-factory/architects/<user-slug>/<NN>/`, inside its user's own folder: `<user-slug>` is the user's slug, the one the session holds in the line `The user's slug: <user-slug>` or otherwise takes from running `roadmap-engine`'s `scripts/user-slug.sh`, and the folder's number, counted within that user's folder, is the head's identity there. The folder holds `buffer.md`, the buffer itself; `address.json`, the head's current locator; the head's own snapshots, each a `<NN>-<slug>.md` file with a lowercase-hyphenated slug, numbered inside the folder, the highest number being the latest; and `editor/`, the hand's folder, holding its own `address.json` and its own snapshots, named and numbered the same way and on their own. Sakshi writes the `address.json` in each folder.
 
 A new snapshot takes the number one above the highest snapshot in its folder; the numbers start at `01` and are at least two digits wide. A project's chronicle is one file, `.ai-factory/chronicle/<user-slug>.md`, in the project the head works in — that project's `.ai-factory`, and where it is a link into another repository, where the link leads — with `<user-slug>` the slug that names the head's folder, shared by that user's heads of the project; the chronicle is the project's own memory, part of what its retrospective reads, so it lies with the project and in no other repository. This engine is the home of that path and that numbering, of where the chronicle lies, and of the rule that governs who may write to the buffer and who may only read; the architect's own skill points here rather than restating them.
 
@@ -46,7 +52,7 @@ A snapshot continues the memory of one half of the pair, and only whoever held a
 
 A head's snapshot may also be pressed out of its buffer, when the buffer has to be cut: the head distils the useful surplus of its own buffer into the same sequence. The first line says, in plain words and with no fixed token, that the buffer is its source, so no reader takes it for the conversation's reasoning, which belongs to the conversation snapshot before it, where one is still there. It carries that surplus and enough of where the work stands for a start from it and the buffer, and it is written before the surplus leaves the buffer. A pointer stands only for what is still in a file after the cut: what lies only in an entry being cut goes into the snapshot itself. It supersedes as any other does, and a start reads the highest number alone beside the buffer, whichever source that snapshot has.
 
-The head is the buffer's only writer, as it is of its own snapshots; `editor/` is the hand's to write. The hand reads the buffer in full — that is what makes the memory the link between the two halves — and never writes to it. The buffer holds the working discipline, the rulings the user has made about how the pair works, the method learned from repeated failure, and the register of where the skills still lag the practice: the hand reads it as its own working context from the head it is the hand of, not as an outsider glancing at private notes, which is what lets an order name meaning instead of restating the discipline every time.
+The head is the buffer's only writer, as it is of its own snapshots; the hand's snapshots in `editor/` are the hand's to write. The hand reads the buffer in full — that is what makes the memory the link between the two halves — and never writes to it. The buffer holds the working discipline, the rulings the user has made about how the pair works, the method learned from repeated failure, and the register of where the skills still lag the practice: the hand reads it as its own working context from the head it is the hand of, not as an outsider glancing at private notes, which is what lets an order name meaning instead of restating the discipline every time.
 
 The hand reads the memory at its start, and again when its head's letter says it changed.
 

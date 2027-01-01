@@ -13,7 +13,7 @@ This skill stands on the global CLAUDE.md § "Documentation style" and § "Groun
 
 ## What a doc is about
 
-The subject is behavior, invariants, protocols, data flows, and connections. The target behavior comes from the stated user intent, the task spec, or the ROADMAP phase where one is discoverable, and is written in present tense as if it already ships. The code is the baseline the target changes from, and the referent where nothing changes it.
+The subject is behavior, invariants, protocols, data flows, and connections. The target behavior comes from the stated user intent, the task spec, or the roadmap phase where one is discoverable, and is written in present tense as if it already ships. The code is the baseline the target changes from, and the referent where nothing changes it.
 
 ## Where it is written
 

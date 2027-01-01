@@ -41,8 +41,8 @@ If a project needs custom skills alongside the generic ones, place them in `.cla
 
 ```
 /aif                 — set up AI context for a project
-/roadmap-outline .ai-factory/ROADMAP.md draft the phases for offline sync
-/roadmap-decompose .ai-factory/ROADMAP.md read what stands in Phase 2 and draft its tasks
+/roadmap-outline .ai-factory/roadmaps/john-doe.md draft the phases for offline sync
+/roadmap-decompose .ai-factory/roadmaps/john-doe.md read what stands in Phase 2 and draft its tasks
 ```
 
 ## Structure
