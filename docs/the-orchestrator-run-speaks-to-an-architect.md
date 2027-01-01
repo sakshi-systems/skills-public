@@ -4,7 +4,7 @@ The orchestrator and its agents reach an architect directly, the way architects 
 
 ## What is already true
 
-Architects already write to each other [by one command of Sakshi's](architect-runtimes.md#reaching-a-known-local-head); how they work together, and the team they form, are laid out in [paired-loop](paired-loop.md), and this document holds only the orchestrator side.
+Architects already write to each other [through Sakshi](architect-runtimes.md#reaching-a-known-local-head); how they work together, and the team they form, are laid out in [paired-loop](paired-loop.md), and this document holds only the orchestrator side.
 
 ## The observation
 

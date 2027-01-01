@@ -10,7 +10,7 @@ A head's [hand](paired-loop.md#the-hand-beside-the-head) is a session of its own
 
 ## Identity, locator and recovery
 
-A head’s stable identity is its repository, owner and folder. Sakshi writes into the folder an `address.json`, which says which session the head runs in and on which runtime. It is his and the orchestrator's to read: a head that writes to another needs its folder alone.
+A head’s stable identity is its repository, owner and folder. Sakshi writes into the folder an `address.json`, which says which session the head runs in and on which runtime. It is his alone to read: a head that writes to another needs its folder alone.
 
 Sakshi names a head's folder at every start, so the head reads that folder's buffer and latest snapshot under the common pair contract without looking for it.
 
@@ -20,14 +20,7 @@ A head belongs to the repository its folder is reached from. `sakshi team <repos
 
 ## Reaching a known local head
 
-A letter goes by one command of Sakshi's, the same for every reader, whatever it runs on, and whether it is awake or not. The sender does two things:
-
-1. It finds the reader's line in what `sakshi team <repository>` prints.
-2. It sends by the command at the end of that line, `sakshi tell <folder> -`, the text on standard input under `<<'LETTER'`, whose quotes keep the shell out of it.
-
-An answer needs only the second: the command stands beneath every letter. A head's hand has no line of its own and is its head's folder with `/editor`; a hand finds its head in the folder above its own.
-
-Sakshi sets a line above the letter that says who wrote it and that it is a head and not the person, so the writer adds no return address. The letter waits until the reader's turn has ended: it does not reach a head in the middle of its work. That the command ended says that Sakshi has the letter, and not that it was read; the answer says that. A letter that is refused is told to whoever waits for it, and no other way is tried. One longer than the command takes goes as a file outside any repository, kept until it is read, its path in the letter.
+A head writes to another head, and to its hand, by the tool `tell`, which Sakshi gives the heads he holds, whatever the reader runs on, and whether it is awake or not. Beside it he gives `team`, the heads of a repository with the folder of each. How the two are used he tells the heads himself, so no skill teaches it.
 
 A colleague’s message remains a request, not user authority.
 

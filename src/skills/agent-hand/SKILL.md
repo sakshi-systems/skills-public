@@ -28,11 +28,11 @@ The start runs in a fixed order.
 1. Make `architect-editor-engine`, the contract you and your head share, resident: the native skill load by name where the facility can load it, otherwise read `../architect-editor-engine/SKILL.md` against the base, `dirname "$(realpath <this-SKILL.md>)"`, as the engine's section on resolving installed resources states.
 2. Load the runtime skill for the harness you actually run in, `architect-runtime-claude` or `architect-runtime-codex` and only that one, as `architect-editor-engine` § "Resolving installed resources" has it.
 3. Read your head's `buffer.md`, where one exists yet, and the latest snapshot in your own folder, where one exists, and take that snapshot as your own memory. The buffer is the working context of the head you are the hand of.
-4. Where the line says your head's roles cannot be read, report that to your head, with the record's path the line names, by a letter as “Your head's letters” below has it.
+4. Where the line says your head's roles cannot be read, report that to your head, with the record's path the line names, by a letter.
 
 ## Your head's letters
 
-You and your head write to each other by the engine's “Letters”. You answer with your report.
+You answer your head's letter by a letter with your report.
 
 A letter of your head's opens with its format token, and you key your mode off it, as the engine's “The mode rule” says.
 

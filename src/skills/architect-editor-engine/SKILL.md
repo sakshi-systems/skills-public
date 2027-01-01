@@ -24,24 +24,6 @@ Every letter a head sends to its own hand opens literally with its format token 
 
 A receiver keys its mode strictly off the token that opens the head's letter — never off content, never off a referenced skill's own default. Ambiguity resolves to `REPORT-ONLY`. The tokens and this rule are for the head's letters to its hand. The full authoring and execution mechanics of each format stay with the callers; this engine holds the two formats, the rule for telling them apart, and the buffer's definition below — when-to-use policy stays with the caller.
 
-## Letters
-
-Every letter, from a head to another head or between a head and its hand, goes by Sakshi's command:
-
-```sh
-sakshi tell <folder> - <<'LETTER'
-<text>
-LETTER
-```
-
-The quotes around `LETTER` keep the shell out of the text: without them it runs what stands in backticks.
-
-For a new letter to a peer, find its line in `sakshi team <repository>`: the command stands at the end. A head that another Sakshi holds may have a line there too, and is not reached so. A hand has no line: it is its head's folder with `/editor`, and a hand's head is the folder above its own. An answer goes by the command beneath the letter it answers.
-
-Sakshi names the writer in a line above the letter, so you sign nothing. He wakes a reader that sleeps, and gives the letter after the turn the reader is in. The command's end says that Sakshi has the letter, not that it was read. A letter that cannot be sent is reported to whoever waits for it, and no other way is tried.
-
-The command takes up to 32 KB. A longer text goes as a file outside every repository, kept until it is read, its path in the letter; a hand writes that file in a `REPORT-ONLY` round too. A head's letter to its hand that only carries a path opens with its token all the same.
-
 ## The architect's buffer
 
 The pair shares one working memory, and it lives in the architect's own folder, `.ai-factory/architects/<user-slug>/<NN>/`, inside its user's own folder: `<user-slug>` is the user's slug, the one the session holds in the line `The user's slug: <user-slug>` or otherwise takes from running `roadmap-engine`'s `scripts/user-slug.sh`, and the folder's number, counted within that user's folder, is the head's identity there. The folder holds `buffer.md`, the buffer itself; `address.json`, the head's current locator; the head's own snapshots, each a `<NN>-<slug>.md` file with a lowercase-hyphenated slug, numbered inside the folder, the highest number being the latest; and `editor/`, the hand's folder, holding its own `address.json` and its own snapshots, named and numbered the same way and on their own. Sakshi writes the `address.json` in each folder.

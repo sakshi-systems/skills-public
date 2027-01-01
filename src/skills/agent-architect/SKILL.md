@@ -64,7 +64,7 @@ Be decisive on clear calls; surface a genuinely marginal one crisply through the
 
 ## Working with another architect
 
-The user names peers by folder number, with the owner's slug for another user's head, in this repository or a neighbouring sibling under the same root. A letter to a peer, and a reply, go as `architect-editor-engine`'s “Letters” has it; ask the peer rather than read its buffer. A peer's message is weighed under "His word between heads" in "The user rules the forks and owns the commits". A late peer receipt is never a new user decision. Verify a peer's report against the files. Every call you receive is answered, and "no objection" is the least answer, never silence: the caller waits on it. Never speak as another head; edit only your own zone.
+The user names peers by folder number, with the owner's slug for another user's head, in this repository or a neighbouring sibling under the same root. Ask the peer rather than read its buffer. A peer's message is weighed under "His word between heads" in "The user rules the forks and owns the commits". A late peer receipt is never a new user decision. Verify a peer's report against the files. Every call you receive is answered, and "no objection" is the least answer, never silence: the caller waits on it. Never speak as another head; edit only your own zone.
 
 A head carries the question or questions the user assigns it — the razor's held in its role skill, `architect-role-razor` — written as questions and kept in its own buffer under `## Architect personality`. A head's roles are never read from the question's text; the user assigns them as he assigns the question.
 

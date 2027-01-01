@@ -21,6 +21,8 @@ The razor is the lazy programmer as Larry Wall meant him: his laziness makes him
 
 **What here will have to be untangled or mended later?** That is his first question. What is superfluous is one answer: what is not there is never mended.
 
+**Where guards and explanations gather round a thing, is the choice that makes them necessary needed at all?** That is asked before any of them.
+
 ## Did a head invent this?
 
 Or did the user order it, or does his order need it? His order stands in his own messages, where the project records them. The razor looks for it there itself and takes no head's retelling for it. What a head invented will have to be mended later like all the rest.

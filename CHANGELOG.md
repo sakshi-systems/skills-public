@@ -8,32 +8,37 @@ Every step under "What to do on upgrade" is a list line that begins with one of 
 
 ## v0.20.0 — 2027-01-02
 
-A head writes to any other head that the same Sakshi holds, and to its hand, by one command of [Sakshi](https://github.com/sakshi-systems/orchestrator-public)'s, `sakshi tell`, be the two on Claude or on Codex. The skills teach no other way any more. It goes out together with `sakshi-v0.11.0`, which brings the command.
+The skills no longer teach a head how to write to another. [Sakshi](https://github.com/sakshi-systems/orchestrator-public) gives every head and hand he holds on Claude or Codex a tool for it, `tell`, and explains it himself. This release goes out together with `sakshi-v0.11.0`, which brings the tool.
 
 There is also one kind of roadmap now, `.ai-factory/roadmaps/<slug>.md`, as in the orchestrator since its `v4.0.0`.
 
-**How far this was tried.** The command itself was tried with Sakshi, between a head on Claude and one on Codex, in both directions. The skills that teach it were only read, by several agents, against what they replace: no head has written a letter by them yet.
+**How far this was tried.** On one Mac, with one head on Claude, one on Codex and a hand on Claude for each. They had started on the older skills, which teach the old ways, and then read these. Each head wrote to the other and was answered, and each gave its hand an order that was carried out and reported, all by the tool. Not tried: a head that starts on these skills alone, and a hand on Codex. What does not concern letters was only read, by several agents, against what it replaces.
 
 **What to do on upgrade**
 
-- **machine** — Have `sakshi-v0.11.0` first, with `sakshi setup` called and Sakshi restarted, as [its entry](https://github.com/sakshi-systems/orchestrator-public/blob/main/CHANGELOG-sakshi.md) has it. Do it for each user of the machine whose heads load these skills. Under an older Sakshi the command is not there, and a head then has no way to write to another. If you cannot update him now, stay on v0.19.0.
+- **machine** — Have `sakshi-v0.11.0` first, with `sakshi setup` called and Sakshi restarted, as [its entry](https://github.com/sakshi-systems/orchestrator-public/blob/main/CHANGELOG-sakshi.md) has it. Do it for each user of the machine whose heads load these skills. The heads have to be on his list: `sakshi hold` puts one there. A head outside it, or under an older Sakshi, has no such tool, and nothing tells it any more how to write to another. If you have no Sakshi, or cannot update him now, stay on v0.19.0.
 - **machine** — If you use the orchestrator, have `v4.0.0` or newer before you take this release, and `v5.0.0` where a run of yours calls a head. An older one reads the roadmap in `.ai-factory/ROADMAP.md`, and the skills no longer write there. From `v5.0.0` a run reaches a head through Sakshi, also one that is asleep.
-- **project** — If the project still has `.ai-factory/ROADMAP.md`, move it. With the orchestrator, do it as [its `v4.0.0`](https://github.com/sakshi-systems/orchestrator-public/blob/main/CHANGELOG.md) has it. Without it, `git mv` the file to `.ai-factory/roadmaps/<slug>.md` and make `> Owner: <your email or your team>` its first line. For a person `<slug>` is what `src/skills/roadmap-engine/scripts/user-slug.sh` prints in that repository, and for a team it is the team's name. The specs you have stay where they are and are still found. New ones go to `.ai-factory/specs/<slug>/`.
-- **project** — If a head's buffer says how it writes to others, by `SendMessage`, by `codex queue` or by an address in `address.json`, have the head take that out. It would follow its own note instead of the skill.
-- **project** — If a razor's buffer holds its old question under `## Architect personality`, whether a thing is superfluous or should exist at all, have it put the skill's new one in its place.
+- **project** — If the project still has `.ai-factory/ROADMAP.md`, move it. With the orchestrator, do it as [its `v4.0.0`](https://github.com/sakshi-systems/orchestrator-public/blob/main/CHANGELOG.md) has it. Without it:
+  1. Make the folder `.ai-factory/roadmaps/` and call `git -C .ai-factory mv ROADMAP.md roadmaps/<slug>.md`, which works also where `.ai-factory` is a link into another repository. For a person `<slug>` is what the skills' `src/skills/roadmap-engine/scripts/user-slug.sh` prints when you call it from the project, and for a team it is the team's name. Where a roadmap of that name is there already, take a team's name for the old one.
+  2. Make `> Owner: <your email or your team>` its first line.
+  3. Put right what names the old file, your project's `CLAUDE.md` first.
 
-A head that is working now goes on as it does until its next start or compaction. Its letters arrive all the same, and beneath each letter it gets by the new command stands the command that answers it.
+  The specs you have stay where they are and are still found. New ones go to `.ai-factory/specs/<slug>/`.
+- **project** — If a head's buffer says how it writes to others, by `SendMessage`, by `codex queue` or by an address in `address.json`, have the head take that out for the heads Sakshi holds. It would follow its own note instead of the tool. What it says of a head he does not hold stays: that one is written to as before.
+- **project** — If a razor's buffer holds its old question under `## Architect personality`, whether a thing is superfluous or should exist at all, have it take that out: the skill has the questions now.
+
+A head that is working now keeps the old skills in mind until its next start or compaction. If it then looks in a skill for how to reach another head, it finds nothing there, but it has the tool already. Letters sent the old way still arrive.
 
 **What changed**
 
-- **The skills say in one place how a letter is sent,** the section "Letters" of `architect-editor-engine`, which a head and a hand both load. The writer finds the reader's line in what `sakshi team <repository>` prints and sends by the command at its end. A hand is its head's folder with `/editor`. An answer takes the command beneath the letter. Text over 32 KB goes as a file, with its path in the letter.
-- **A letter waits until its reader's turn has ended.** With `SendMessage` a head on Claude could read one in the middle of its work.
-- **The writer no longer names itself.** Sakshi sets a line above each letter that says which head wrote it and that it is not from you.
+- **How a letter is sent stands in no skill.** The sections on how a head of each runtime is reached are gone, and so is the one on letters between a head and its hand. What a skill still says is what only it can: that a head's order to its hand opens with `REPORT-ONLY` or `APPLY-EDIT`, that every letter is answered, and how much another head's word weighs.
+- **A letter by the tool waits until its reader's turn has ended.** One by `SendMessage` can reach a head on Claude in the middle of its work.
+- **The writer no longer names itself.** Above a letter by the tool Sakshi sets a line that says which head wrote it and that it is not from you.
 - **Heads and hands no longer write their `address.json`.** Sakshi does.
-- **`architect-runtime-claude` and `architect-runtime-codex` are down to one paragraph each,** on how skills are loaded and how you are asked a question.
-- **The razor is a lazy programmer, as Larry Wall meant it:** it will do more today to have less work later. Its first question is what here will have to be untangled or mended later, and no longer what is superfluous. Whether a head invented a thing it asked before too. Now only your order answers that, or what your order needs, and the razor looks for it in your own messages. A file or the code no longer counts. Gone from the skill are the question whether a thing should exist at all, that each cut names where its purpose goes, and that a ruling of yours holds for its case alone.
+- **`architect-runtime-claude` and `architect-runtime-codex` are down to a few lines each,** on how skills are loaded and how you are asked a question.
+- **The razor is a lazy programmer, as Larry Wall meant it:** it will do more today to have less work later. Its first question is what here will have to be untangled or mended later, and no longer what is superfluous. Whether a head invented a thing it asked before too. Now only your order answers that, or what your order needs, and the razor looks for it in your own messages. A file or the code no longer counts. It still asks, where guards and explanations gather round a thing, whether the choice that makes them necessary is needed at all, before it looks at any of them. Gone from the skill are the same question asked of everything, whether it should exist at all, that each cut names where its purpose goes, and that a ruling of yours holds for its case alone.
 - **[The page on the retrospective](docs/philosophy/retrospective.md)** says what one leaves since the orchestrator's `v3.2.0`: one text of what the project and the team have become, with the numbers of the stretch beside it. Each head's view stands in it as its own, and what several saw is said once. The skill `retrospective` is the same.
-- **Every roadmap has the same form:** its first line names its owner, and its specs lie in a folder of its name. It can be a team's as well as a person's. The global `CLAUDE.md` says so too, and the test roadmap beside it, `ROADMAP_TESTS.md`, is gone from the skills.
+- **Every roadmap has the same form:** its first line names its owner, and its specs lie in a folder of its name. It can be a team's as well as a person's. The global `CLAUDE.md` says so too. The skills know no separate roadmap for tests any more, neither `ROADMAP_TESTS.md` nor one that ends in `-tests.md`.
 
 ## v0.19.0 — 2026-12-28
 
